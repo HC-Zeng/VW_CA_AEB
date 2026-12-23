@@ -1,0 +1,1356 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: RCR LTE4G PC LBCM ESC VCU MMI IPK BMS EPB EPS SWITCH ECM FCS
+VAL_TABLE_ ViSig_ESC_220_QDCACC 1 "ESC_220_QDCACC_Error" 0 "ESC_220_QDCACC_NoError" ;
+VAL_TABLE_ ViSig_ESC_220_VLCFail 1 "ESC_220_VLCFail_Failure" 0 "ESC_220_VLCFail_Normal" ;
+VAL_TABLE_ Battery_state 15 " Default" 14 " Reserve" 13 "Battery charge pause" 12 "Battery discharing finished" 11 "BatteryCabinetConnectionTimeout" 10 "Vehicle discharging" 9 "appointment waiting" 8 "AC module fault" 7 "Battery discharing mudule fault" 6 "Battery discharing gun fault" 5 " C10 Battery discharing fault" 4 "Battery charging quit" 3 "Battery discharing" 2 "Battery charged finished" 1 "Battery charging" 0 "Battery charge Reday" ;
+VAL_TABLE_ streeringMode 7 "‘§¡Ù" 6 "‘§¡Ù" 5 "‘§¡Ù" 4 "‘À∂Ø+" 3 "‘À∂Ø" 2 " Ê  +" 1 " Ê  " 0 "Œﬁ–ß" ;
+VAL_TABLE_ valid 1 "valid" 0 "invalid" ;
+VAL_TABLE_ EPSLKACtrlSt 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "Permanently Failed" 3 "Temporary Failed" 2 "SteeringTorqueRequireActive " 1 "SteeringTorqueRequireReady " 0 "SteeringTorqueRequireNotReady " ;
+VAL_TABLE_ distance 1 "æ‡¿Îø™πÿ∞¥œ¬" 0 "Œﬁ–ß" ;
+VAL_TABLE_ ACC_SWITCHerror 3 "Reserved" 2 "Reserved" 1 "normal" 0 "invalid " ;
+VAL_TABLE_ ACCDeactivate 3 "Reserved" 2 "Reserved" 1 "press" 0 "no  press" ;
+VAL_TABLE_ ACCcancel 3 "Reserved" 2 "Reserved" 1 "»°œ˚ø™πÿ∞¥œ¬operate" 0 "≥ı ºŒª÷√" ;
+VAL_TABLE_ ACC_v_Set 7 "‘§¡Ù" 6 "‘§¡Ù" 5 "‘§¡Ù" 4 "º”ÀŸ∂˛µµ" 3 "º”ÀŸ“ªµµ" 2 "ºıÀŸ∂˛µµ" 1 "ºıÀŸ“ªµµ" 0 "≥ı ºŒª÷√" ;
+VAL_TABLE_ LightsAUTOswitch 3 "reserved" 2 ":∑«(no)AUTOµµgear " 1 "AUTOµµgear" 0 "invalid" ;
+VAL_TABLE_ Reset_switch 3 " reserved" 2 "cancel " 1 "»∑∂®" 0 "invalid" ;
+VAL_TABLE_ lks_warningMode 3 "’Ò∂Ø+…˘“Ù" 2 "Ωˆ…˘“Ù" 1 "Ωˆ’Ò∂Ø" 0 "Œﬁ–ß" ;
+VAL_TABLE_ LKS_Enable 15 "reserved" 13 "reserved" 11 "reserved" 9 "reserved" 7 "reserved" 5 "reserved" 4 "»´π¶ƒ‹" 3 "≥µµ¿±£≥÷" 2 "≥µµ¿∆´¿Î" 1 "πÿ±’" 0 "Œﬁ–ß" ;
+VAL_TABLE_ ADAS_SensitivityReq 3 "Description for the value '0x3'" 2 "highSensitivity" 1 "lowSensitivity;" 0 "Invalid " ;
+VAL_TABLE_ switch 3 "Reserved" 2 "on  " 1 "off   " 0 "Invalid; " ;
+VAL_TABLE_ module_manufacturer 2 "veoneer" 1 "≤© ¿" 0 " ÆŒÂ≤ø" ;
+VAL_TABLE_ equipment 1 "YSE" 0 "NO" ;
+VAL_TABLE_ Lanedeviationfromstateofalarm 3 "‘§¡Ù" 2 "’Ò∂Ø+…˘“Ù" 1 "Ωˆ…˘“Ù" 0 "Ωˆ’Ò∂Ø" ;
+VAL_TABLE_ RSF_output_speed_limit 3 "SPL 10;" 2 "SPL 5" 1 "SPL Cancelled;" 0 "No Display;" ;
+VAL_TABLE_ TJA_ICAfunctionstatus 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "fault" 3 "active-2" 2 "active-1" 1 "passive" 0 "OFF" ;
+VAL_TABLE_ rSF_output_speed_limit_unit 3 "Reserved" 2 "MPH" 1 "KMH;" 0 "Unknown;" ;
+VAL_TABLE_ rSF_function_status 10 " Reserved" 9 " Reserved" 8 " Reserved" 7 " Reserved" 6 " Reserved" 5 " Reserved" 4 "Defect " 3 "Navigation only mode" 2 "Vision mode" 1 "Fusion mode" 0 "Off;" ;
+VAL_TABLE_ lKS_torque_request_staus 3 "Reserved" 2 "Active" 1 "Ready" 0 " Inhibited " ;
+VAL_TABLE_ fault 1 "LKS fault" 0 "’˝≥£" ;
+VAL_TABLE_ lKS_LDW_Camera_blocked 1 "Camera blocked;" 0 "’˝≥£;" ;
+VAL_TABLE_ take_over_request_to_driver 1 "active" 0 "inactive" ;
+VAL_TABLE_ lks_sensitivity 3 "reserved" 2 "reserved" 1 "highSensitivity;" 0 "lowSensitivity;" ;
+VAL_TABLE_ lane_assistance_mode 3 "»´π¶ƒ‹" 2 "≥µµ¿±£≥÷" 1 "≥µµ¿∆´¿Î" 0 "πÿ±’" ;
+VAL_TABLE_ Line_tracking_status 3 "Description for the value '0x3'" 2 "intervention;" 1 "line tracking;" 0 "no display;" ;
+VAL_TABLE_ HMA_high_beam_request 1 "
+high beam request" 0 "low beam request;
+" ;
+VAL_TABLE_ HMA_status 7 "reserved." 6 "reserved." 5 "camera blocked;
+" 4 "fault;
+" 3 "active;
+" 2 "reserved" 1 "passive;  " 0 "off£ª
+" ;
+VAL_TABLE_ RequestESChold_the_vehicle 1 "Hold" 0 "Not hold " ;
+VAL_TABLE_ VRU_FCW_error 1 "«ÎºÏ≤ÈVRUœµÕ≥" 0 "Œﬁœ‘ æNo display" ;
+VAL_TABLE_ CCR_FCW_error 1 "«ÎºÏ≤ÈFCWœµÕ≥" 0 "Œﬁœ‘ æNo display" ;
+VAL_TABLE_ All_weather_lights 1 "¥Úø™ON" 0 "πÿ±’OFF   " ;
+VAL_TABLE_ GatewayL_H14 1 "π ’œmalfunction" 0 "’˝≥£normal " ;
+VAL_TABLE_ Speed_unit_set 3 "Reserved" 2 "MPH " 1 "Km/h  " 0 "Œﬁ–ßinvalid    " ;
+VAL_TABLE_ Sub_ID 170 "Sub ID " 169 "Description for the value '0xA9'" 168 "Description for the value '0xA8'" 167 "Description for the value '0xA7'" 166 "Description for the value '0xA6'" 165 "Description for the value '0xA5'" 164 "Description for the value '0xA4'" 163 "Description for the value '0xA3'" 162 "Description for the value '0xA2'" 161 "Description for the value '0xA1'" 160 "Description for the value '0xA0'" 159 "Description for the value '0x9F'" 158 "Description for the value '0x9E'" 157 "Description for the value '0x9D'" 156 "Description for the value '0x9C'" 155 "Description for the value '0x9B'" 154 "Description for the value '0x9A'" 153 "Description for the value '0x99'" 152 "Description for the value '0x98'" 151 "Description for the value '0x97'" 150 "Description for the value '0x96'" 149 "Description for the value '0x95'" 148 "Description for the value '0x94'" 147 "Description for the value '0x93'" 146 "Description for the value '0x92'" 145 "Description for the value '0x91'" 144 "Description for the value '0x90'" 143 "Description for the value '0x8F'" 142 "Description for the value '0x8E'" 141 "Description for the value '0x8D'" 140 "Description for the value '0x8C'" 139 "Description for the value '0x8B'" 138 "Description for the value '0x8A'" 137 "Description for the value '0x89'" 136 "Description for the value '0x88'" 135 "Description for the value '0x87'" 134 "Description for the value '0x86'" 133 "Description for the value '0x85'" 132 "Description for the value '0x84'" 131 "Description for the value '0x83'" 130 "Description for the value '0x82'" 129 "Description for the value '0x81'" 128 "Description for the value '0x80'" 127 "Description for the value '0x7F'" 126 "Description for the value '0x7E'" 125 "Description for the value '0x7D'" 124 "Description for the value '0x7C'" 123 "Description for the value '0x7B'" 122 "Description for the value '0x7A'" 121 "Description for the value '0x79'" 120 "Description for the value '0x78'" 119 "Description for the value '0x77'" 118 "Description for the value '0x76'" 117 "Description for the value '0x75'" 116 "Description for the value '0x74'" 115 "Description for the value '0x73'" 114 "Description for the value '0x72'" 113 "Description for the value '0x71'" 112 "Description for the value '0x70'" 111 "Description for the value '0x6F'" 110 "Description for the value '0x6E'" 109 "Description for the value '0x6D'" 108 "Description for the value '0x6C'" 107 "Description for the value '0x6B'" 106 "Description for the value '0x6A'" 105 "Description for the value '0x69'" 104 "Description for the value '0x68'" 103 "Description for the value '0x67'" 102 "Description for the value '0x66'" 101 "Description for the value '0x65'" 100 "Description for the value '0x64'" 99 "Description for the value '0x63'" 98 "Description for the value '0x62'" 97 "Description for the value '0x61'" 96 "Description for the value '0x60'" 95 "Description for the value '0x5F'" 94 "Description for the value '0x5E'" 93 "Description for the value '0x5D'" 92 "Description for the value '0x5C'" 91 "Description for the value '0x5B'" 90 "Description for the value '0x5A'" 89 "Description for the value '0x59'" 88 "Description for the value '0x58'" 87 "Description for the value '0x57'" 86 "Description for the value '0x56'" 85 "Description for the value '0x55'" 84 "Description for the value '0x54'" 83 "Description for the value '0x53'" 82 "Description for the value '0x52'" 81 "Description for the value '0x51'" 80 "Description for the value '0x50'" 79 "Description for the value '0x4F'" 78 "Description for the value '0x4E'" 77 "Description for the value '0x4D'" 76 "Description for the value '0x4C'" 75 "Description for the value '0x4B'" 74 "Description for the value '0x4A'" 73 "Description for the value '0x49'" 72 "Description for the value '0x48'" 71 "Description for the value '0x47'" 70 "Description for the value '0x46'" 69 "Description for the value '0x45'" 68 "Description for the value '0x44'" 67 "Description for the value '0x43'" 66 "Description for the value '0x42'" 65 "Description for the value '0x41'" 64 "Description for the value '0x40'" 63 "Description for the value '0x3F'" 62 "Description for the value '0x3E'" 61 "Description for the value '0x3D'" 60 "Description for the value '0x3C'" 59 "Description for the value '0x3B'" 58 "Description for the value '0x3A'" 57 "Description for the value '0x39'" 56 "Description for the value '0x38'" 55 "Description for the value '0x37'" 54 "Description for the value '0x36'" 53 "Description for the value '0x35'" 52 "Description for the value '0x34'" 51 "Description for the value '0x33'" 50 "Description for the value '0x32'" 49 "Description for the value '0x31'" 48 "Description for the value '0x30'" 47 "Description for the value '0x2F'" 46 "Description for the value '0x2E'" 45 "Description for the value '0x2D'" 44 "Description for the value '0x2C'" 43 "Description for the value '0x2B'" 42 "Description for the value '0x2A'" 41 "Description for the value '0x29'" 40 "Description for the value '0x28'" 39 "Description for the value '0x27'" 38 "Description for the value '0x26'" 37 "Description for the value '0x25'" 36 "Description for the value '0x24'" 35 "Description for the value '0x23'" 34 "Description for the value '0x22'" 33 "Description for the value '0x21'" 32 "Description for the value '0x20'" 31 "Description for the value '0x1F'" 30 "Description for the value '0x1E'" 29 "Description for the value '0x1D'" 28 "Description for the value '0x1C'" 27 "Description for the value '0x1B'" 26 "Description for the value '0x1A'" 25 "Description for the value '0x19'" 24 "Description for the value '0x18'" 23 "Description for the value '0x17'" 22 "Description for the value '0x16'" 21 "Description for the value '0x15'" 20 "Description for the value '0x14'" 19 "Description for the value '0x13'" 18 "Description for the value '0x12'" 17 "Description for the value '0x11'" 16 "Description for the value '0x10'" 15 "Description for the value '0xF'" 14 "Description for the value '0xE'" 13 "Description for the value '0xD'" 12 "Description for the value '0xC'" 11 "Description for the value '0xB'" 10 "Description for the value '0xA'" 9 "Description for the value '0x9'" 8 "Description for the value '0x8'" 7 "Description for the value '0x7'" 6 "Description for the value '0x6'" 5 "Description for the value '0x5'" 4 "Description for the value '0x4'" 3 "Description for the value '0x3'" 2 "Description for the value '0x2'" 1 "Description for the value '0x1'" 0 "Description for the value '0x0'" ;
+VAL_TABLE_ sleep_mode 15 "Description for the value '0xF'" 14 "reserved" 13 "reserved" 12 "reserved" 11 "reserved" 10 "reserved" 9 "reserved" 8 "reserved" 7 "reserved" 6 "reserved" 5 "reserved" 4 "reserved" 3 "◊‹œﬂ–›√ﬂ" 2 "ƒ£øÈ–›√ﬂ" 1 "◊‹œﬂªΩ–—" 0 "reserved" ;
+VAL_TABLE_ reserved 7 "reserved" 6 "reserved" 5 "reserved" 4 "reserved" 3 "ONµµ" 2 "ACCµµ" 1 "OFFµµ" 0 "Œﬁ–ß" ;
+VAL_TABLE_ front_wiper_position 15 "‘§¡Ù" 14 "‘§¡Ù" 13 "‘§¡Ù" 12 "‘§¡Ù" 11 "‘§¡Ù" 10 "AUTOµµ" 9 "øÏπŒ" 8 "¬˝πŒ" 7 "º‰œ∂4µµ" 6 "º‰œ∂3µµ" 5 "º‰œ∂2µµ" 4 "º‰œ∂1µµ" 3 "µ„πŒ≥§∞¥" 2 "µ„πŒ∂Ã∞¥" 1 "OFFµµ" 0 "‘§¡Ù" ;
+VAL_TABLE_ Emergency_alarm_status 3 "Description for the value '0x3'" 2 "turn on" 1 "turn off " 0 "invalid  " ;
+VAL_TABLE_ Emergency_alarmstatusvalid_bit 1 "Œﬁ–ß invalid" 0 "”––ßeffective" ;
+VAL_TABLE_ front_door_state 3 "‘§¡Ù Reserved" 2 "ø™turn on  " 1 "πÿturn off" 0 "Œﬁ–ßinvalid " ;
+VAL_TABLE_ shiftinprogress_status 1 "Invalid" 0 "Valid " ;
+VAL_TABLE_ shiftinprogress 1 "In progress" 0 "Not IN progress" ;
+VAL_TABLE_ Actual_pavement_model 7 "0x5-0x7£∫‘§¡ÙReserved" 6 "0x5-0x7£∫‘§¡ÙReserved" 5 "0x5-0x7£∫‘§¡ÙReserved" 4 "
+0x4£∫…≥µÿSandy land
+" 3 "0x3£∫ƒ‡≈¢µÿ√Ê/≥µ’ﬁµÿ" 2 "0x2£∫≤›µÿ/…∞¿˘µÿ/—©µÿ" 1 "0x1£∫∆’Õ®ƒ£ Ω  Normal mode
+" 0 "0x0£∫Œﬁ–ßinvalid
+" ;
+VAL_TABLE_ dynamic_system_mode 3 "0x3£∫±£¡Ù" 2 "0x2£∫∂Ø¡¶œµÕ≥◊¥Ã¨π ’œ
+" 1 "0x1: EVπ¶ƒ‹ ‹œﬁ
+" 0 "0x0£∫∂Ø¡¶œµÕ≥◊¥Ã¨’˝≥£
+" ;
+VAL_TABLE_ deth_of_breaking_value 1 "”––ß" 0 "Œﬁ–ß" ;
+VAL_TABLE_ ESP_OFF_Active 3 "Description for the value '0x3'" 2 "0x2:closed_ESP_on" 1 "0x1:open_ESP_OFF" 0 "invalid" ;
+VAL_TABLE_ Real_Gear_Position 8 "Description for the value '0x8'" 7 "7" 6 "6" 5 "5" 4 "4" 3 "3" 2 "2" 1 "1" 0 "Œﬁ–ß" ;
+VAL_TABLE_ Real_Gear_Mode 6 "S" 5 "M" 4 "D" 3 "N" 2 "R" 1 "P" 0 " Invalid" ;
+VAL_TABLE_ TMCFail 1 "in limp-home mode" 0 "normal mode" ;
+VAL_TABLE_ Torque_Reduction_Request_Status 1 "”––ß" 0 "Œﬁ–ß" ;
+VAL_TABLE_ EMS_MMotIndicated_Status 1 "failure " 0 "no failure " ;
+VAL_TABLE_ VlcPreventFuelCutOff 1 "Req to prevent fuel cutoff" 0 "No req to prevent fule cutoff" ;
+VAL_TABLE_ ESP_Request_EPB 3 "ESPRequestApb_LockBrake" 2 "ESPRequestApb_ReleaseBrake" 1 "ESPRequestApb_NoRequest" 0 "ESPRequestApb_NotInitialized" ;
+VAL_TABLE_ Multimedia 1 "AEB_ENABLE_PCW_ENABLE_OFF" 0 "AEB_ENABLE_PCW_ENABLE_OFF" ;
+VAL_TABLE_ OBC_FLAG 1 "OBC_FLAG_7KW" 0 "OBC_FLAG_3KW" ;
+VAL_TABLE_ Power_status 12 "DISCHARING_FINISHED" 11 "CABINET_CONNECTION_TIMEOUT" 10 "VEHICLE_DISCHARGING" 9 "APPOINTMENT_WAITING" 8 "AC_MODULE_FAULT" 7 "BATTERY_DISCHARING_MUDULE_FAULT" 6 "BATTERY_DISCHARING_GUN_FAULT" 5 "C10_BATTERY_DISCHARING_FAULT" 4 "BATTERY_CHARGING_QUIT" 3 "BATTERY_DISCHARING" 2 "BATTERY_CHARGED_FINISHED" 1 "BATTERY_CHARGING" 0 "BATTERY_CHARGE_REDAY	" ;
+VAL_TABLE_ REAR_MOTOR_POWER_ 3 "REAR_MOTOR_POWER_350_KW" 2 "REAR_MOTOR_POWER_160_KW" 1 "REAR_MOTOR_POWER_110_KW" 0 "Reserved" ;
+VAL_TABLE_ POWER_SYSTEM_STATE 2 "POWER_SYSTEM_FAILURE" 1 "LIMIT_EV_FUNCTION" 0 "NORMAL" ;
+VAL_TABLE_ BSG_configuration 1 "BSG_CONFIGURATION_BSG_MOTOR" 0 "BSG_CONFIGURATION_INVALID" ;
+VAL_TABLE_ Drive_configuration 1 "Four-wheel drive" 0 "Two-wheel drive" ;
+VAL_TABLE_ PEBS_TextInfoForDriver 1 "Please check PEBS system" 0 "No Display" ;
+VAL_TABLE_ ACTUAL_PAVEMENT_MODE 4 "Sandy" 3 "Muddy_rut" 2 "Grass_gravel_snow" 1 "Normal" 0 "Invalid" ;
+VAL_TABLE_ TARGET_ROAD_MODE 4 "Sandy" 3 "Muddy_rut" 2 "Grass_gravel_snow" 1 "Normal" 0 "Invalid" ;
+VAL_TABLE_ FRONT_HATCH 3 "Reserve" 2 "Open" 1 "Close" 0 "Invalid" ;
+VAL_TABLE_ BACK_DOOR_STATE 3 "Reserve" 2 "Open" 1 "Close" 0 "Invalid" ;
+VAL_TABLE_ FRONT_HATCH_STATUS_VALID_BIT 1 "Invalid" 0 "Valid" ;
+VAL_TABLE_ BACKDOOR_STATUS_VALID_BIT 1 "Invalid" 0 "Valid" ;
+VAL_TABLE_ FUEL_PERCENTAGE 255 "FUEL_PERCENTAGE_INVALID" ;
+VAL_TABLE_ ELECTRICITY_PERCENTAGE 1001 "ELECTRICITY_PERCENTAGE_INVALID" ;
+VAL_TABLE_ TOTAL_MILEAGE 999999 "TOTAL_MILEAGE_INVALID" ;
+VAL_TABLE_ Weekday 0 "Description for the value '0x0'" ;
+VAL_TABLE_ Second 60 "Invalid_60" ;
+VAL_TABLE_ Minute 60 "Invalid_60" ;
+VAL_TABLE_ Hour 24 "Invalid_24" ;
+VAL_TABLE_ Day 0 "Invalid" ;
+VAL_TABLE_ Month 15 "Invalid_15" 14 "Invalid_14" 13 "Invalid_13" 0 "Invalid_0" ;
+VAL_TABLE_ Year 0 "YearInvalid" ;
+VAL_TABLE_ Gear_Box_Style 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "DCT" 3 "Reserved" 2 "AT" 1 "Reserved" 0 "Reserved" ;
+VAL_TABLE_ ECGPOvrd 1 "driver override" 0 "no override" ;
+VAL_TABLE_ ActiveVehicleHold 1 "Active vehilce hold" 0 "Not Activevehiclehold" ;
+VAL_TABLE_ EBA_deceleration_control 1 "Demand" 0 "No Demand" ;
+VAL_TABLE_ Acute_warning 1 "Warning" 0 "No Warning" ;
+VAL_TABLE_ AEB_state_On_Off 1 "Description for the value '0x1'" 0 "OFF" ;
+VAL_TABLE_ ACC_Mode_On_Off 1 "on" 0 "off" ;
+VAL_TABLE_ Vtsig_OutsideTempFail 1 "error" 0 "no error" ;
+VAL_TABLE_ Vtsig_Reset_Signal 2 "0x2 - 0x3 : Reserved" 1 "Reset Operation" 0 "No Action" ;
+VAL_TABLE_ Vtsig_ESP_Request_EPB 3 "ESPRequestApb_LockBrake" 2 "ESPRequestApb_ReleaseBrake" 1 "ESPRequestApb_NoRequest" 0 "ESPRequestApb_NotInitialized" ;
+VAL_TABLE_ BrakeRequest 3 "Reserved" 2 "Unchain Brake Command" 1 "Brake Command" 0 "invalid" ;
+VAL_TABLE_ DriveModes 3 "Reserved1" 2 "Reserved" 1 "Remote Drive Mode" 0 "Normal Drive Mode" ;
+VAL_TABLE_ ACMH1FxTargetDriverQualifier 4 "Backup" 3 "BackupUpOneSensorInvalid" 2 "Invalid" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ ACMH1MbRegenTargetQualifier 3 "reserved" 2 "Faulty" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ Automatic_Braking_Active 1 "active" 0 "not active" ;
+VAL_TABLE_ Automatic_Braking_Available 1 "available" 0 "not available" ;
+VAL_TABLE_ RR_Wheel_Pulse_Counter_Validity 1 "invalid" 0 "valid" ;
+VAL_TABLE_ Ele_SystemBrakeLights 1 "True" 0 "False" ;
+VAL_TABLE_ Elec_SystemAudibleWarning 2 "Warning #2" 1 "Warning #1" 0 "Off" ;
+VAL_TABLE_ Ele_SystemWarning_Indication 3 "Flash Rate #2 Indication" 2 "Flash Rate #1 Indication" 1 "Continuous Indication" 0 "No Indication" ;
+VAL_TABLE_ Ele_Sys_Status_Indication 3 "Description for the value '0x3'" 2 "Flash Rate 1 Indication" 1 "Continuous Indication" 0 "Flash Rate 2 Indication" ;
+VAL_TABLE_ Electric_ParkBrake_Status 3 "Reserved" 2 "Fault" 1 "Applied" 0 "Released" ;
+VAL_TABLE_ Ele_SystemDisplayMessage_Request 5 "Message #5" 4 "Message #4" 3 "Message #3" 2 "Message #2" 1 "Message #1" 0 "Off" ;
+VAL_TABLE_ Electric_PBSwitchStatus_Validity 1 "invalid" 0 "valid" ;
+VAL_TABLE_ Electric_ParkBrakeSwitch_Status 3 "Reserved" 2 "Apply" 1 "Release" 0 "NotActive" ;
+VAL_TABLE_ BrakeStatus 3 "±£¡Ù" 2 "no brake" 1 "brake" 0 "±£¡Ù" ;
+VAL_TABLE_ gateway_footlight_status 3 "‘§¡Ù" 2 "µÿΩ≈µ∆œ®√" 1 "µÿΩ≈µ∆µ„¡¡" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_ACC_OFF_inform 3 "‘§¡Ù" 2 "Ω´“™∂œø™ACCºÃµÁ∆˜" 1 "Œﬁ–ß" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_power_position 3 "ONµµ" 2 "ACCµµ" 1 "OFFµµ" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_buzzer_tweet 1 "ø™" 0 "πÿ" ;
+VAL_TABLE_ GATEWAY_ecm_quest 1 "«Î«Û∂‘¬Î" 0 "Œﬁ∂‘¬Î«Î«Û" ;
+VAL_TABLE_ GATEWAY_key_position_quest 3 "±£¡Ù" 2 "«Î«Û‘ø≥◊Œª÷√" 1 "≤ª«Î«Û‘ø≥◊Œª÷√" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_clutch_status 1 "close" 0 "open" ;
+VAL_TABLE_ GATEWAY_shift_positions 3 "reserved" 2 "N" 1 "R" 0 "invalid" ;
+VAL_TABLE_ GATEWAY_gagainst_theft_match 1 "∑¿µ¡∆•≈‰◊¥Ã¨" 0 "’˝≥£◊¥Ã¨" ;
+VAL_TABLE_ GATEWAY_ECL_command 3 "±£¡Ù" 2 "ECL…œÀ¯" 1 "ECLΩ‚À¯" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_I_KEY_alarm 3 "±£¡Ù" 2 "…¡À∏" 1 "µ„¡¡" 0 "œ®√" ;
+VAL_TABLE_ GATEWAY_vechile_status 4 "‘§¡Ù" 3 "ONµµ" 2 "ACCµµ" 1 "OFFµµ" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_relay_status 3 "reserved" 2 "connect" 1 "break" 0 "reserved" ;
+VAL_TABLE_ GATEWAY_poweroff 1 "ÕÀµÁ" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_star_command 1 "startup" 0 "not startup" ;
+VAL_TABLE_ GATEWAY_GuardAgainstTheft_alarm 1 "±®æØ" 0 "≤ª±®æØ" ;
+VAL_TABLE_ GATEWAY_star_find_NO_ECM 3 "‘§¡Ù" 2 "”ÎECMÕ®—∂π ’œœ˚≥˝" 1 "”ÎECMÕ®—∂π ’œ" 0 "Œﬁ–ß" ;
+VAL_TABLE_ GATEWAY_press_pedal_status 1 "≤»œ¬" 0 "À…ø™" ;
+VAL_TABLE_ GATEWAY_safetyBelt_STATUS 1 "Œﬁ–ß" 0 "”––ß" ;
+VAL_TABLE_ gateway_light_intensity 6 "±£¡Ù" 5 "–°”⁄80Lux" 4 "¥Û”⁄80Lux,–°”⁄130Lux" 3 "¥Û”⁄130Lux,–°”⁄180Lux" 2 "¥Û”⁄180Lux,–°”⁄230Lux" 1 "¥Û”⁄230Lux" 0 "Œﬁ–ß" ;
+VAL_TABLE_ gateway_right_backdoor_status 1 "opened" 0 "closed" ;
+VAL_TABLE_ GATEWAY_trunk_STATUS 1 "opened" 0 "closed" ;
+VAL_TABLE_ GATEWAY_safetyBelt 1 "sash" 0 "undo" ;
+VAL_TABLE_ ACMH2LampDisp 2 " Faulty" 1 "No Regen" 0 "FullSystem" ;
+VAL_TABLE_ ACMH2FxTargetDriverQualifier 3 "BackupUpOneSensorInvalid" 2 "Invalid" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ ACMH2MbRegenTargetQualifier 2 "Faulty" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ READY_LIGHT 3 "±£¡Ù" 2 "±£¡Ù" 1 "œ‘ æ" 0 "≤ªœ‘ æ" ;
+VAL_TABLE_ MG2_MbRegenMax_Status 1 "failure " 0 "no failure " ;
+VAL_TABLE_ MG2_MbRegen_Status 1 "failure" 0 "no failure" ;
+VAL_TABLE_ HHC_Fault 1 "Failure" 0 " No Failure" ;
+VAL_TABLE_ ACMH1BlsPtsQualifier 3 "Invalid" 2 "Normal" 1 "ReducedMonitored" 0 "NotInitialized" ;
+VAL_TABLE_ MbRegenTargetStatus 3 "Reserved" 2 " Fault" 1 "Normal" 0 "NotInit" ;
+VAL_TABLE_ ACMH1AcmHStatus 8 "ActiveGoodCheck" 7 "Active" 6 "ActiveWoBackup" 5 "ActiveWoRegen" 4 "ActiveWoRegenWoExternal" 3 "Reduced" 2 "PreRun" 1 "Diag" 0 "Off" ;
+VAL_TABLE_ ACMH1PressureBuildUpQualifier 2 "Invalid" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ ACMH1PressureBuildUp 1 "Pressure Build Up in the AcmH" 0 "no Pressure Build Up in the AcmH" ;
+VAL_TABLE_ ACMH1BlsPts 1 "The brake pedal is applied" 0 "The brake pedal is not applied" ;
+VAL_TABLE_ TRIM 1 "Sensor  trimmed" 0 "Sensor not trimmed" ;
+VAL_TABLE_ CAL 1 "Sensor1 calibrated" 0 "Sensor not calibrated" ;
+VAL_TABLE_ Failure_Status 1 "Sensor information
+ Valid
+" 0 "Sensor information
+ invalid,
+" ;
+VAL_TABLE_ ERROR_MG2_SPEED 1 "Error " 0 "No Error" ;
+VAL_TABLE_ Gear_Status 1 "Invalid" 0 "Valid" ;
+VAL_TABLE_ Gear 15 "Reserved" 14 "Reserved" 13 "Reserved" 12 "Reserved" 11 "Reserved" 10 "Reserved" 9 "Reserved" 8 "Reserved" 7 "Reserved" 6 "Error Gear" 5 "B" 4 "D" 3 "N" 2 "R" 1 "P" 0 "Reserved" ;
+VAL_TABLE_ BRAKE_PEDAL_SRARUS 3 "Error " 2 "Reserved " 1 "Pressed " 0 "Not Pressed " ;
+VAL_TABLE_ ERROR_ACC_PEDAL 1 "Error " 0 "No Error " ;
+VAL_TABLE_ PARKswitch 3 "reserved" 2 "reserved" 1 "Skid" 0 "loosen " ;
+VAL_TABLE_ Powertrain_changing_Progress 1 "changing in progress" 0 "not in changing" ;
+VAL_TABLE_ Powertrain_inertia_level 1 "changed to another
+    level
+" 0 "default level" ;
+VAL_TABLE_ MG2_MMotDriverReq_Status 1 "failure " 0 "no failure " ;
+VAL_TABLE_ MG2_MMotIndicated_Status 1 "failure " 0 "no failure " ;
+VAL_TABLE_ HFCAvailable 1 "Not available" 0 "Available" ;
+VAL_TABLE_ HFCActive 1 "Active" 0 "Not Active" ;
+VAL_TABLE_ ESP1ABSActive 1 " Active" 0 "Not Active" ;
+VAL_TABLE_ ESP1pVehicleTargetVafActive 1 "Active" 0 "Normal" ;
+VAL_TABLE_ HBActive 1 " Active" 0 "Not Active" ;
+VAL_TABLE_ ESP1StabilityMarginQualifier 3 "Reserved" 2 "Faulty" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ ESP1DriveDirectionInfoQualifier 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "NotCalculated" 3 "ReducedMonitored" 2 "Faulty" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ ESP1DriveDirectionInfo 3 "Backward" 2 "Forward" 1 "Standstill" 0 "NotDefineable" ;
+VAL_TABLE_ ESP1vVehicleQualifier 7 "Reserved" 6 "Reserved" 5 "NotCalculated" 4 "ReducedMonitored" 3 "DifferentCalculated" 2 "Faulty" 1 "Normal" 0 "NotInitialized" ;
+VAL_TABLE_ AX_status 1 "valid" 0 "Not valid" ;
+VAL_TABLE_ AY_status 1 " valid" 0 "Not valid" ;
+VAL_TABLE_ Yaw_Rate_Status 1 " valid" 0 "Not valid" ;
+VAL_TABLE_ VDC_Fault 1 "Failure" 0 "No Failure" ;
+VAL_TABLE_ TCS_Fault 1 "Failure" 0 "No Failure" ;
+VAL_TABLE_ ESC_Active 1 " Active" 0 "No Active" ;
+VAL_TABLE_ ESC_OFF 1 "ESC OFF" 0 "ESC ON" ;
+VAL_TABLE_ ESC_ClUTCH_PEDAL_STATUS 1 "Pressed " 0 "Not Pressed " ;
+VAL_TABLE_ Basc 1 "Active" 0 "Inactive" ;
+VAL_TABLE_ ESC_BRAKE_PEDAL_SRARUS 3 "ERROR" 2 "Reserved " 1 "Pressed " 0 "Not Pressed" ;
+VAL_TABLE_ ABS_Fault 1 " Failure" 0 "No Failure" ;
+VAL_TABLE_ EBD_Fault 1 " Failure" 0 "No Failure" ;
+VAL_TABLE_ ABS_Active 1 "Active" 0 "No Active" ;
+VAL_TABLE_ EBD_Active 1 " Active" 0 "No Active" ;
+VAL_TABLE_ WheelSpeed_RL_Status 1 "Invalid" 0 "Valid " ;
+VAL_TABLE_ WheelSpeed_RR_Status 1 "Invalid" 0 "Valid  " ;
+VAL_TABLE_ WheelSpeed_FL_Status 1 "Invalid" 0 "Valid" ;
+VAL_TABLE_ WheelSpeed_FR_Status 1 "Invalid" 0 "Valid" ;
+VAL_TABLE_ VehiclESCeed_Status 1 "Invalid" 0 "Valid" ;
+
+
+BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
+ SG_ MPC_316_LeftLineTracking_VSP : 0|2@1+ (1,0) [0|3] "bit" Vector__XXX
+ SG_ MPC_32D_PCWPreWarning_VSP : 0|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32F_ABARequest_VSP : 0|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32F_ABALevel_VSP : 0|2@1+ (1,0) [0|3] "bit" Vector__XXX
+
+BO_ 273 AEB_VSP: 8 Vector__XXX
+ SG_ MPC_32E_axvCvAim_VSP : 24|8@1+ (0.05,-5) [-5|7.75] "m/s2" Vector__XXX
+ SG_ MPC_432_EquipmentACC_VSP : 19|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_1E2_ADAS_AngleReq_VSP : 48|16@1- (0.1,0) [-780|779.9] "bit" Vector__XXX
+ SG_ MPC_1E2_ADAS_AngleReq_St_VSP : 17|2@1+ (1,0) [0|3] "bit" Vector__XXX
+ SG_ MPC_32F_AEBDecCtrlRequest_VSP : 16|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32F_AEBaxTarAEB_VSP : 0|16@1+ (0.0004882,-16) [-16|16] "m/s2" Vector__XXX
+
+BO_ 1168 LBCM_490: 8 LBCM
+ SG_ LBCM_490_DragModeState : 16|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_490_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ LBCM_490_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+
+BO_ 1028 LBCM_404: 8 LBCM
+ SG_ LBCM_404_Tempoutside : 48|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ LBCM_404_TempConversion : 31|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_404_AliveCounter : 60|4@1+ (1,0) [0|15] "bit"  FCS
+
+BO_ 803 LBCM_323: 8 LBCM
+ SG_ LBCM_323_MeterDisplayFault : 7|1@1+ (1,0) [0|1] "bit"  FCS
+
+BO_ 337 LBCM_151: 8 LBCM
+ SG_ LBCM_151_SpeedUnitSet : 8|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_151_SpeedSignal : 0|8@1+ (1,0) [0|240] "km/h"  FCS
+
+BO_ 1189 LBCM_4A5: 8 LBCM
+ SG_ LBCM_4A5_SubID : 0|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ LBCM_4A5_PercentageOfPower : 48|12@1+ (0.1,0) [0|100] "%"  FCS
+
+BO_ 1141 LBCM_475: 8 LBCM
+ SG_ LBCM_475_WiperSpeed : 26|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 843 MPC_34B: 8 FCS
+ SG_ MPC_34B_BIT8 : 40|8@1+ (1,0) [0|255] "bit" Vector__XXX
+ SG_ MPC_34B_BIT4 : 48|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_34B_CheckSum : 56|8@1+ (1,0) [0|255] "bit" Vector__XXX
+ SG_ MPC_34B_AliveCounter : 52|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_34B_Lane_Curvature : 28|12@1+ (1.5E-005,-0.03071) [-0.03071|0.030715] "rad" Vector__XXX
+ SG_ MPC_34B_LaneDis_Right : 16|12@1+ (0.00390625,-8) [-8|7.99609375] "m" Vector__XXX
+ SG_ MPC_34B_LaneDis_Left : 4|12@1+ (0.00390625,-8) [-8|7.99609375] "m" Vector__XXX
+ SG_ MPC_34B_LaneType_Right : 2|2@1+ (1,0) [0|3] "bit" Vector__XXX
+ SG_ MPC_34B_LaneType_Left : 0|2@1+ (1,0) [0|3] "bit" Vector__XXX
+
+BO_ 884 MPC_374: 8 FCS
+ SG_ MPC_374_Target_Type_374s1_S : 43|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_374_BIT2 : 42|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_374_BIT8 : 44|8@1+ (1,0) [0|255] "bit" Vector__XXX
+ SG_ MPC_374_BIT1 : 3|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_374_TargetStatus : 40|2@1+ (1,0) [0|3] "bit" Vector__XXX
+ SG_ MPC_374_RelSpeed_Vertical : 24|8@1+ (1,0) [0|254] "km/h" Vector__XXX
+ SG_ MPC_374_RelSpeed_Horizon : 32|8@1+ (1,0) [0|254] "km/h" Vector__XXX
+ SG_ MPC_374_Target_Dx : 16|8@1+ (1,-100) [-100|100] "bit" Vector__XXX
+ SG_ MPC_374_Target_Dy : 8|8@1+ (0.1,-12) [-12|12] "bit" Vector__XXX
+ SG_ MPC_374_AliveCounter : 52|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_374_TargetType : 4|4@1+ (1,0) [0|8] "bit" Vector__XXX
+ SG_ MPC_374_SubID : 0|3@1+ (1,0) [0|7] "bit" Vector__XXX
+ SG_ MPC_374_CheckSum : 56|8@1+ (1,0) [0|255] "bit" Vector__XXX
+
+BO_ 213 ESC_0D5: 8 ESC
+ SG_ ESC_0D5_Checksum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_0D5_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_0D5_ImputRodStroke_Status : 10|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_0D5_ImputRodStroke : 0|10@1+ (0.05,-5) [-5|46.15] "mm"  FCS
+
+BO_ 1058 ESC_422: 8 ESC
+ SG_ ESC_422_RRWheelPulseCounterValid : 12|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_422_RRWheelPulseCounter : 40|10@1+ (1,0) [0|1022] "bit"  FCS
+ SG_ ESC_422_RLWheelPulseCounterValid : 13|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_422_RLWheelPulseCounter : 28|10@1+ (1,0) [0|1022] "bit"  FCS
+ SG_ ESC_422_FRWheelPulseCounterValid : 14|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_422_FRWheelPulseCounter : 16|10@1+ (1,0) [0|1022] "bit"  FCS
+ SG_ ESC_422_FLWheelPulseCounterValid : 15|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_422_FLWheelPulseCounter : 0|10@1+ (1,0) [0|1022] "bit"  FCS
+ SG_ ESC_422_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_422_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+
+BO_ 836 BMS_344: 8 BMS
+ SG_ BMS_344_BatteryChargerStatus : 16|4@1+ (1,0) [0|15] "bit"  FCS
+
+BO_ 588 EPS_24C: 8 EPS
+ SG_ EPS_24C_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ EPS_24C_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ EPS_24C_StreeringModeStatus : 8|3@1+ (1,0) [0|7] "bit"  FCS
+
+BO_ 792 EPS_318: 8 EPS
+ SG_ EPS_318_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ EPS_318_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ EPS_318_StrngWhlTorq : 24|12@1- (0.01,0) [-12.5|12.5] "nm"  FCS
+ SG_ EPS_318_StrngWhlTorqVD : 23|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ EPS_318_LKACtrlDlvdValueVD : 20|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ EPS_318_LKACtrlDlvdValue : 8|12@1- (0.01,0) [-5|5] "nm"  FCS
+ SG_ EPS_318_EPSLKACtrlSt : 0|3@1+ (1,0) [0|7] "bit"  FCS
+
+BO_ 944 SWITCH_3B0: 8 SWITCH
+ SG_ SWITCH_3B0_ACCSwitch : 19|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_LaneKeep : 17|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_ACCtauGapSet : 0|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ SWITCH_3B0_ACCSwitchMode : 18|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_ACCSet : 14|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_ACCResume : 10|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ SWITCH_3B0_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ SWITCH_3B0_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ SWITCH_3B0_DistanceMinus : 15|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_DistancePlus : 16|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ SWITCH_3B0_ACCSwitchError : 12|2@1+ (1,0) [0|3] "bit"  IPK,FCS
+ SG_ SWITCH_3B0_ACCDeactivate : 8|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ SWITCH_3B0_ICCSwitch : 6|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ SWITCH_3B0_ACCVSet : 3|3@1+ (1,0) [0|7] "bit"  FCS
+
+BO_ 995 MMI_3E3: 8 MMI
+ SG_ MMI_3E3_SafetyAssistResetSwitch : 55|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ MMI_3E3_LaneAssistResetSwitch : 57|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ MMI_3E3_DriverAssistResetSwitch : 56|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ MMI_3E3_ResetSwitch : 8|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 1074 MPC_432: 8 FCS
+ SG_ MPC_432_Func_Dis_Confm_Button : 32|2@1+ (1,0) [0|3] "bit"  MMI,IPK
+ SG_ MPC_432_Meter_Display_Mode : 25|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_FCW_UI_Assemble_Status : 24|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_ESA_Assemble_Status : 23|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_ISLC_Assemble_Status : 22|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_TLA_Assemble_Status : 21|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_ILCA_Assemble_Status : 20|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_HNP_Assemble_Status : 19|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_ISLI_Assemble_Status : 18|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_FCTB_Assemble_Status : 17|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_FCTA_Assemble_Status : 16|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_ELK_Assemble_Status : 15|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_LDP_Assemble_Status : 14|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_TJA_ICA_SoftKey_Status : 13|1@1+ (1,0) [0|1] "bit"  MMI,IPK
+ SG_ MPC_432_PADDING_BIT16_3 : 48|16@1+ (1,0) [0|65535] "bit" Vector__XXX
+ SG_ MPC_432_PADDING_BIT16_2 : 34|14@1+ (1,0) [0|16383] "bit" Vector__XXX
+ SG_ MPC_432_PADDING_BIT16_1 : 26|6@1+ (1,0) [0|63] "bit" Vector__XXX
+ SG_ MPC_432_ModuleManufacturer : 8|4@1+ (1,0) [0|15] "bit"  MMI,IPK
+ SG_ MPC_432_IsEquipmentWarningMode : 12|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentTJA_ICA : 7|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentSLA : 6|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentLKS : 5|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentLDW : 4|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentHMA : 3|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentFCW : 2|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentAEB : 1|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_432_EquipmentACC : 0|1@1+ (1,0) [0|1] "bit"  MMI,IPK
+
+BO_ 790 MPC_316: 8 FCS
+ SG_ MPC_316_FuncCameraBlocked : 39|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_316_ACC_AEBCameraBlocked : 14|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_316_PADDING_BIT2_2 : 50|2@1+ (1,0) [0|3] "bit" Vector__XXX
+ SG_ MPC_316_Over_Temperature : 15|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_316_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  SWITCH,MMI,IPK,EPS
+ SG_ MPC_316_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  SWITCH,MMI,IPK,EPS
+ SG_ MPC_316_LaneDepartureAlarmMode : 48|2@1+ (1,0) [0|3] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_RSFOutputSpeedLimit : 40|8@1+ (1,0) [0|255] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_TJA_ICAFunctionStatus : 36|3@1+ (1,0) [0|7] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_RSFOutputSpeedLimitUnit : 32|2@1+ (1,0) [0|3] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_RSFFunctionStatus : 29|3@1+ (1,0) [0|7] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_LKSTorqueRequestStaus : 27|2@1+ (1,0) [0|3] "bit"  SWITCH,MMI,IPK,EPS
+ SG_ MPC_316_OutputLKSTorqueRequest : 16|11@1- (0.01,0) [-10.24|10.23] "nm"  SWITCH,MMI,IPK,EPS
+ SG_ MPC_316_LDWFault : 13|1@1+ (1,0) [0|1] "bit"  SWITCH,IPK,MMI
+ SG_ MPC_316_LKSFault : 12|1@1+ (1,0) [0|1] "bit"  SWITCH,IPK,MMI
+ SG_ MPC_316_LKS_LDWCameraBlocked : 11|1@1+ (1,0) [0|1] "bit"  SWITCH,IPK,MMI
+ SG_ MPC_316_TakeOverRequestToDriver : 10|1@1+ (1,0) [0|1] "bit"  SWITCH,MMI,IPK
+ SG_ MPC_316_LDWSensitivity : 8|2@1+ (1,0) [0|3] "bit"  SWITCH,IPK,MMI
+ SG_ MPC_316_LaneAssistModeSta : 6|2@1+ (1,0) [0|3] "bit"  SWITCH,IPK,MMI
+ SG_ MPC_316_RightLlineTrackingStatus : 34|2@1+ (1,0) [0|3] "bit"  MMI,SWITCH,IPK
+ SG_ MPC_316_LeftLineTrackingStatus : 4|2@1+ (1,0) [0|3] "bit"  MMI,SWITCH,IPK
+ SG_ MPC_316_HMAHighBeamRequest : 3|1@1+ (1,0) [0|1] "bit"  MMI,IPK,SWITCH
+ SG_ MPC_316_HMAStatus : 0|3@1+ (1,0) [0|7] "bit"  SWITCH,MMI,IPK
+
+BO_ 985 LBCM_3D9: 8 LBCM
+ SG_ LBCM_3D9_TotalMileage : 8|27@1+ (0.1,0) [0|9999999.9] "bit"  FCS
+ SG_ LBCM_3D9_SubID : 0|8@1+ (1,0) [0|255] "bit"  FCS
+
+BO_ 301 LBCM_12D: 8 LBCM
+ SG_ LBCM_12D_PowerSource : 34|3@1+ (1,0) [0|7] "bit"  FCS
+
+BO_ 307 SWITCH_133: 8 SWITCH
+ SG_ SWITCH_133_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ SWITCH_133_Wipergear : 8|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ SWITCH_133_TurnLights : 36|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ SWITCH_133_RightLightGear : 0|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ SWITCH_133_LightGear : 27|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ SWITCH_133_HighBeam : 30|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ SWITCH_133_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+
+BO_ 660 LBCM_294: 8 LBCM
+ SG_ LBCM_294_EmergencyAlarmValid : 15|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_EmergencyAlarmStatus : 22|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ LBCM_294_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ LBCM_294_FrontHatchStatusValid : 14|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_FrontHatchState : 20|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_BackDoorState : 18|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_SeatBeltStatusValid : 12|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_DriverSeatBeltStatus : 16|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_BackDoorStatusValid : 13|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_LeftFrontDoorValid : 8|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_LeftBackDoorValid : 10|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_RightFrontDoorValid : 9|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_RightBackDoorValid : 11|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ LBCM_294_RightBackDoorState : 6|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_RightFrontDoorState : 2|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_LeftBackDoorState : 4|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ LBCM_294_LeftFrontDoorState : 0|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 576 VCU_240: 8 VCU
+ SG_ VCU_240_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ VCU_240_TargetPavementModel : 40|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ VCU_240_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ VCU_240_ActualPavementModel : 43|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ VCU_240_PowerUnitState : 0|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 901 MMI_385: 8 MMI
+ SG_ MMI_385_TJA_ICAswitch : 12|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_ELKA_Enable : 62|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_ISLI_SpdLimOffs : 56|4@1+ (1,0) [0|9] "bit"  FCS
+ SG_ MMI_385_ISLI_Switch : 60|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_LDWWarningMode : 38|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_LKSEnable : 32|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ MMI_385_ADAS_SensitivityReq : 28|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_AEBEnable : 36|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_PCWSwitch : 30|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_SLASwitch : 26|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ MMI_385_HMASwitch : 24|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 694 IPK_2B6: 8 IPK
+ SG_ IPK_2B6_Week : 48|3@1+ (1,0) [0|7] "bit"  FCS
+ SG_ IPK_2B6_Second : 40|8@1+ (1,0) [0|59] "bit"  FCS
+ SG_ IPK_2B6_Minute : 32|8@1+ (1,0) [0|59] "bit"  FCS
+ SG_ IPK_2B6_Hour : 24|8@1+ (1,0) [0|23] "bit"  FCS
+ SG_ IPK_2B6_Day : 16|8@1+ (1,0) [1|31] "bit"  FCS
+ SG_ IPK_2B6_Month : 8|8@1+ (1,0) [1|12] "bit"  FCS
+ SG_ IPK_2B6_Year : 0|8@1+ (1,2000) [2001|2255] "bit"  FCS
+
+BO_ 834 VCU_342: 8 VCU
+ SG_ VCU_342_GoalGear : 24|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ VCU_342_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ VCU_342_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ VCU_342_VehicleRunMode : 20|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ VCU_342_ThrottleDepthValid : 16|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ VCU_342_ThrottleDepth : 0|8@1+ (1,0) [0|100] "%"  FCS
+
+BO_ 544 ESC_220: 8 ESC
+ SG_ ESC_220_VehicleStandstill : 18|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ ESC_220_QDCACC : 15|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_VLCFail : 11|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_VLCActive : 10|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_VLCAvailable : 9|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_ActiveVehicleHold : 8|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_RRWheelDriveDirectionSta : 23|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_RLWheelDriveDirectionSta : 22|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_FRWheelDriveDirectionSta : 21|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_FLWheelDriveDirectionSta : 20|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_ECDTempOff : 16|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_NoBrakeForce : 12|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_220_CDD_Fail : 55|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_CDDActive : 54|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_CDD_Available : 53|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_220_AliveCounter : 48|4@1+ (1,0) [0|15] ""  FCS
+ SG_ ESC_220_VLCInternalTargetAcceler : 24|8@1+ (0.05,-7) [-7|5.75] "m/s2"  FCS
+ SG_ ESC_220_FLWheelDriveDirection : 6|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ ESC_220_FRWheelDriveDirection : 4|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ ESC_220_RLWheelDriveDirection : 2|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ ESC_220_RRWheelDriveDirection : 0|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 815 MPC_32F: 8 FCS
+ SG_ MPC_32F_LDP_Audio_Break : 46|2@1+ (1,0) [0|3] "bit"  ESC
+ SG_ MPC_32F_ISLC_Warnning : 36|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_ELK_status : 34|2@1+ (1,0) [0|3] "bit"  ESC
+ SG_ MPC_32F_ISLC_Sts : 33|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_PADDING_BIT4_2 : 52|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_32F_PADDING_BIT8 : 40|6@1+ (1,0) [0|63] "bit" Vector__XXX
+ SG_ MPC_32F_PADDING_BIT7 : 37|3@1+ (1,0) [0|7] "bit" Vector__XXX
+ SG_ MPC_32F_PADDING_BIT4_1 : 24|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_32F_PADDING_BIT1 : 17|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32F_RequestESCHoldVehicle : 32|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_EBADecelerationControl : 16|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  ESC
+ SG_ MPC_32F_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  ESC
+ SG_ MPC_32F_AWBLevel : 28|4@1+ (1,0) [0|15] "bit"  ESC
+ SG_ MPC_32F_AEBDecCtrlRequest : 23|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_ABALevel : 21|2@1+ (1,0) [0|3] "bit"  ESC
+ SG_ MPC_32F_ABARequest : 20|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_AWBRequest : 19|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_Prefill : 18|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32F_AEBaxTarAEB : 0|16@1+ (0.0004882,-16) [-16|16] "m/s2"  ESC
+
+BO_ 814 MPC_32E: 8 FCS
+ SG_ MPC_32E_PADDING_BIT1_1 : 31|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32E_PADDING_BIT4 : 52|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_32E_BrakePreferred : 42|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32E_ACCMode : 43|3@1+ (1,0) [0|7] "bit"  ESC
+ SG_ MPC_32E_ACCDecToStopReq : 40|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32E_ACCDriveOffReq : 39|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32E_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  ESC
+ SG_ MPC_32E_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  ESC
+ SG_ MPC_32E_ESC_VLC_ShutDownMode : 46|2@1+ (1,0) [0|3] "bit"  ESC
+ SG_ MPC_32E_ACC_Minimum_Braking : 41|1@1+ (1,0) [0|1] "bit"  ESC
+ SG_ MPC_32E_aDtLowerLimitAxvCv : 32|7@1+ (0.2,-16) [-16|0] "m/s3"  ESC
+ SG_ MPC_32E_aDtUpperLimitAxvCv : 24|7@1+ (0.2,0) [0|16] "m/s3"  ESC
+ SG_ MPC_32E_axvCvLowerValue : 16|8@1+ (0.05,-5) [-5|7.75] "m/s2"  ESC
+ SG_ MPC_32E_axvCvUpperValue : 8|8@1+ (0.05,-5) [-5|7.75] "m/s2"  ESC
+ SG_ MPC_32E_axvCvAim : 0|8@1+ (0.05,-5) [-5|7.75] "m/s2"  ESC
+
+BO_ 813 MPC_32D: 8 FCS
+ SG_ MPC_32D_PADDING_BIT4 : 52|4@1+ (1,0) [0|15] "bit" Vector__XXX
+ SG_ MPC_32D_PADDING_BIT8 : 40|8@1+ (1,0) [0|255] "bit" Vector__XXX
+ SG_ MPC_32D_PADDING_BIT3 : 37|3@1+ (1,0) [0|7] "bit" Vector__XXX
+ SG_ MPC_32D_PADDING_BIT1 : 34|1@1+ (1,0) [0|1] "bit" Vector__XXX
+ SG_ MPC_32D_VRU_FCWError : 33|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_CCR_FCWError : 32|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_CCR_AEBError : 26|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_SpeedUnit : 24|2@1+ (1,0) [0|3] "bit"  IPK
+ SG_ MPC_32D_AcuteWarning : 35|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_AEBState : 36|1@1+ (1,0) [0|1] "bit"  IPK,MMI
+ SG_ MPC_32D_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  IPK
+ SG_ MPC_32D_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  IPK
+ SG_ MPC_32D_ACCTextInfoForDriver : 27|5@1+ (1,0) [0|31] "bit"  IPK
+ SG_ MPC_32D_TakeOverReq : 23|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_ACCState : 22|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_ACCModeDisplay : 19|3@1+ (1,0) [0|7] "bit"  IPK
+ SG_ MPC_32D_PCW_state : 18|1@1+ (1,0) [0|1] "bit"  MMI,IPK
+ SG_ MPC_32D_PCWLatentWarning : 17|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_PCWPreWarning : 16|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_DxTarObj : 13|3@1+ (1,0) [0|7] "bit"  IPK
+ SG_ MPC_32D_TauGapSet : 10|3@1+ (1,0) [0|7] "bit"  IPK
+ SG_ MPC_32D_ObjValid : 9|1@1+ (1,0) [0|1] "bit"  IPK
+ SG_ MPC_32D_vSetDis : 0|9@1+ (0.5,0) [0|255.5] "km/h"  IPK
+
+BO_ 536 EPB_218: 8 EPB
+ SG_ EPB_218_EPBSwitchStatus : 0|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ EPB_218_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ EPB_218_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ EPB_218_EPBStatus : 9|3@1+ (1,0) [0|7] "bit"  FCS
+
+BO_ 833 VCU_341: 8 VCU
+ SG_ VCU_341_ReadyLight : 8|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ VCU_341_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+
+BO_ 547 ESC_223: 8 ESC
+ SG_ ESC_223_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_223_AX_status : 55|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_223_AY_status : 54|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_223_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_223_AYOffset : 36|12@1+ (0.027126736,-21.593) [-21.593|21.593] "m/s2"  FCS
+ SG_ ESC_223_AY : 24|12@1+ (0.027126736,-21.593) [-21.593|21.593] "m/s2"  FCS
+ SG_ ESC_223_AXOffset : 12|12@1+ (0.027126736,-21.593) [-21.593|21.593] "m/s2"  FCS
+ SG_ ESC_223_AX : 0|12@1+ (0.027126736,-21.593) [-21.593|21.593] "m/s2"  FCS
+
+BO_ 546 ESC_222: 8 ESC
+ SG_ ESC_222_DTCActive : 29|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_VDCActive : 30|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_TCSActive : 28|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_ABS_Fault : 27|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_EBDFault : 26|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_ABSActive : 25|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_EBDActive : 24|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_222_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_222_YawRateStatus : 31|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_222_YawRateOffset : 12|12@1+ (0.002132603,-0.13) [-0.13|0.13] "rad/s"  FCS
+ SG_ ESC_222_YawRate : 0|12@1+ (0.002132603,-2.0943) [-2.0943|2.0943] "rad/s"  FCS
+
+BO_ 578 VCU_242: 8 VCU
+ SG_ VCU_242_RES : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ VCU_242_AccelerationPedalError : 36|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ VCU_242_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ VCU_242_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ VCU_242_TorqueRequestOverride : 33|1@1+ (1,0) [0|1] "bit"  FCS
+
+BO_ 287 EPS_11F: 5 EPS
+ SG_ EPS_11F_BalanceStatus : 26|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ EPS_11F_SteeringWheelAngle : 0|16@1- (0.1,0) [-780|779.9] "°„"  ESC,FCS
+ SG_ EPS_11F_SWRotationSpeed : 16|8@1+ (4,0) [0|1016] "°„/s"  ESC,FCS
+ SG_ EPS_11F_CalibrationStatus : 25|1@1+ (1,0) [0|1] "bit"  ESC,FCS
+ SG_ EPS_11F_FailureStatus : 24|1@1+ (1,0) [0|1] "bit"  ESC,FCS
+ SG_ EPS_11F_CheckSum : 36|4@1+ (1,0) [0|15] "bit"  ESC,FCS
+ SG_ EPS_11F_AliveCounter : 32|4@1+ (1,0) [0|15] "bit"  ESC,FCS
+
+BO_ 291 ESC_123: 8 ESC
+ SG_ ESC_123_RES : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ESC_123_HDCCtrlStatus : 41|2@1+ (1,0) [0|3] "bit"  FCS
+ SG_ ESC_123_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_123_VDCFault : 55|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_123_TCSFault : 54|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_123_ESPActive : 53|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_123_ESPOff : 52|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_123_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_123_BrakePedalStatus : 43|2@1+ (1,0) [0|3] "bit"  FCS
+
+BO_ 496 ESC_1F0: 8 ESC
+ SG_ ESC_1F0_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_1F0_AliveCounter : 52|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_1F0_WheelSpeedRR : 40|12@1+ (0.06875,0) [0|281.4625] "km/h"  FCS
+ SG_ ESC_1F0_WheelSpeedRL : 28|12@1+ (0.06875,0) [0|281.4625] "km/h"  FCS
+ SG_ ESC_1F0_WheelSpeedFR : 16|12@1+ (0.06875,0) [0|281.4625] "km/h"  FCS
+ SG_ ESC_1F0_WheelSpeedRLStatus : 15|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_1F0_WheelSpeedRRStatus : 14|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_1F0_WheelSpeedFLStatus : 13|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_1F0_WheelSpeedFRStatus : 12|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_1F0_WheelSpeedFL : 0|12@1+ (0.06875,0) [0|281.4625] "km/h"  FCS
+
+BO_ 289 ESC_121: 8 ESC
+ SG_ ESC_121_ABAactive : 35|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_AliveCounter : 48|4@1+ (1,0) [0|15] "bit"  FCS
+ SG_ ESC_121_CheckSum : 56|8@1+ (1,0) [0|255] "bit"  FCS
+ SG_ ESC_121_ABAavailable : 34|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_PrefillActive : 33|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_PrefillAvailable : 32|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_AEBnotAvailable : 31|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_AEBdecActive : 30|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_AWBactive : 29|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_AWBavailable : 28|1@1+ (1,0) [0|1] "bit"  FCS
+ SG_ ESC_121_VehicleSpeed : 0|12@1+ (0.06875,0) [0|281.4625] "km/h"  FCS
+ SG_ ESC_121_VehicleSpeedStatus : 15|1@1+ (1,0) [0|1] "bit"  FCS
+
+
+
+CM_ "The version of DBC is V2.1  base on sc2e v1.7
+CAN Matrix Version: BYD_SC2E&SC2EM_CAN_Matrix_20230328_V4.5.xlsx";
+CM_ BO_ 3221225472 "This is a message for not used signals, created by Vector CANdb++ DBC OLE DB Provider.";
+CM_ SG_ 3221225472 MPC_32D_PCWPreWarning_VSP "acoustic pre warning.Used with PCW_Enable signal.";
+CM_ SG_ 3221225472 MPC_32F_ABARequest_VSP "Request of the ABA support from ESP.";
+CM_ SG_ 3221225472 MPC_32F_ABALevel_VSP "ABA level to the ESP HBA.";
+CM_ SG_ 273 MPC_32E_axvCvAim_VSP "ACC target ACCeleration for transmission.";
+CM_ SG_ 273 MPC_1E2_ADAS_AngleReq_VSP "PH=INT*0.1∞
+INT?[ E188h,1E77h]
+PH?[ -780.0∞,+779.9∞]
+Resolution:0.1∞
+Left:positive Right:negative";
+CM_ SG_ 273 MPC_32F_AEBDecCtrlRequest_VSP "Request of the AEB deceleration control.";
+CM_ SG_ 273 MPC_32F_AEBaxTarAEB_VSP "target deceleration value from AEB/EBA";
+CM_ SG_ 1168 LBCM_490_AliveCounter "PH=INT*1
+PH?[0,255]";
+CM_ SG_ 1168 LBCM_490_CheckSum "Checksum=CRC8(x8+x5+x3+x2+x+1)
+Polynomial:0x2F
+initial value:0xFF
+XOR value:0xFF";
+CM_ SG_ 1028 LBCM_404_Tempoutside "Centigrade PH=INT*1-0x80 Range[0x58~0xB2]
+Fahrenheit PH=INT*1-0x28 Range[0~0xA2] ";
+CM_ SG_ 337 LBCM_151_SpeedSignal "PH=INT * 1km/h;
+[0;240] km/h
+[0x00;0xF0];
+0xFF:Error
+PH=INT * 1MPH;
+[0;160] MPH
+[0x00; 0xA0];
+0xFF:Error";
+CM_ SG_ 1189 LBCM_4A5_PercentageOfPower "if: RBCM_4A5_Sub ID is 0x05
+then:
+    Bit Position of INT: 7.0-8.3
+    PH=INT*0.1%
+    INT value 0x3E9~0xFFF: invalid
+if RBCM_4A5_Sub ID is 0x07
+then:
+    Bit Position of INT: 8.0-8.7
+    PH=INT%
+    INT value 0xFF: invalid
+";
+CM_ SG_ 588 EPS_24C_CheckSum "Checksum = (Byte1+Byte2+ÖÖ+Byte7)XOR 0xFF";
+CM_ SG_ 792 EPS_318_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 944 SWITCH_3B0_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 790 MPC_316_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 985 LBCM_3D9_TotalMileage "PH=INT*0.1 PH?{0,9999999.9}
+INT?[0,5F5E0FF]
+0x5F5E100~0x8000000:error";
+CM_ SG_ 307 SWITCH_133_CheckSum "Checksum = (Byte1+Byte2?Byte7) XOR 0xFF";
+CM_ SG_ 576 VCU_240_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 834 VCU_342_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 834 VCU_342_ThrottleDepthValid "GPPos_Valid - indicating gas pedal position valid or not.";
+CM_ SG_ 834 VCU_342_ThrottleDepth "ACCeleration Pedal Position - GPPos";
+CM_ SG_ 544 ESC_220_VehicleStandstill "0x2:invalid(short unavailability, max 3s)";
+CM_ SG_ 815 MPC_32F_AWBLevel "Different level request of the brake jerk.";
+CM_ SG_ 815 MPC_32F_AEBDecCtrlRequest "Request of the AEB deceleration control.";
+CM_ SG_ 815 MPC_32F_ABALevel "ABA level to the ESP HBA.";
+CM_ SG_ 815 MPC_32F_ABARequest "Request of the ABA support from ESP.";
+CM_ SG_ 815 MPC_32F_AWBRequest "Request of the brake jerk warning to ESP.";
+CM_ SG_ 815 MPC_32F_Prefill "Request of the Prefill to ESP.";
+CM_ SG_ 815 MPC_32F_AEBaxTarAEB "target deceleration value from AEB/EBA";
+CM_ SG_ 814 MPC_32E_ACCDecToStopReq "ACC request the VLC to decelerate to stop.";
+CM_ SG_ 814 MPC_32E_ACCDriveOffReq "ACC request the VLC to drive off.";
+CM_ SG_ 814 MPC_32E_ESC_VLC_ShutDownMode "The shutdown mode request to the ESP_VLC.";
+CM_ SG_ 814 MPC_32E_ACC_Minimum_Braking "From ACC side, after override, ACC should send the bit until the vehcile speed decease and reach the ACC set speed in order to have a smooth brake  ";
+CM_ SG_ 814 MPC_32E_aDtLowerLimitAxvCv "the minimum allowed jerk of the target ACCeleration";
+CM_ SG_ 814 MPC_32E_aDtUpperLimitAxvCv "the maximum allowed jerk of the target ACCeleration";
+CM_ SG_ 814 MPC_32E_axvCvLowerValue "Lower boundary of the comfort tolerance band.";
+CM_ SG_ 814 MPC_32E_axvCvUpperValue "Upper boundary of the comfort tolerance band.";
+CM_ SG_ 814 MPC_32E_axvCvAim "ACC target ACCeleration for transmission.";
+CM_ SG_ 813 MPC_32D_SpeedUnit "MRR received the speed unit send by the meter, the corresponding response to the speed of the unit, no strategy delay";
+CM_ SG_ 813 MPC_32D_TakeOverReq "the limits of the ACC control reaches, driver should take over.";
+CM_ SG_ 813 MPC_32D_ACCState "The MRR receives the message after determining the ACC cruise handle switch message,then send it";
+CM_ SG_ 813 MPC_32D_ACCModeDisplay "The status of the ACC control unit.
+The ACC mode should be contained in every message sent by ACC
+";
+CM_ SG_ 813 MPC_32D_PCW_state "Enable flag for the warning. Only this signal is set, then the latentWarning and preWarning should be performed.";
+CM_ SG_ 813 MPC_32D_PCWLatentWarning "visual warning. Used with PCW_Enable signal.";
+CM_ SG_ 813 MPC_32D_PCWPreWarning "acoustic pre warning.Used with PCW_Enable signal.";
+CM_ SG_ 813 MPC_32D_DxTarObj "distance to the ahead target object in case of mid-end HMI.";
+CM_ SG_ 813 MPC_32D_TauGapSet "the set timeGap from driver, should be displayed to driver and if the set value changes.";
+CM_ SG_ 813 MPC_32D_ObjValid "an ahead target object detected by ACC, to inform the driver.";
+CM_ SG_ 813 MPC_32D_vSetDis "the set speed from driver, should be available as long as ACC is active.";
+CM_ SG_ 833 VCU_341_CheckSum "Checksum = (Byte1+Byte2?
+Byte7) XOR 0xFF
+";
+CM_ SG_ 547 ESC_223_AYOffset "Initialisation value:0[m/s≤]";
+CM_ SG_ 547 ESC_223_AY "Initialisation value:0[m/s≤]";
+CM_ SG_ 547 ESC_223_AXOffset "Initialisation value:0[m/s≤]";
+CM_ SG_ 547 ESC_223_AX "Initialisation value:0[m/s≤]";
+CM_ SG_ 546 ESC_222_TCSActive "Same as ASRActive signal";
+CM_ SG_ 546 ESC_222_ABS_Fault "ESP system S6DMs detected a failure which does not allow a reliable ABS regulation and is therefore switched off fully.";
+CM_ SG_ 546 ESC_222_ABSActive "Indication tS6DMt ABS system currently performs a brake intervention";
+CM_ SG_ 546 ESC_222_YawRateStatus "Same as PsiDtValid";
+CM_ SG_ 546 ESC_222_YawRateOffset "Initialization value:0[rad/s]";
+CM_ SG_ 546 ESC_222_YawRate "Same as PsiDtRaw
+Initialization value:0[rad/s]";
+CM_ SG_ 287 EPS_11F_SteeringWheelAngle "The signal LWS_ANGLE
+ specifies the current angle of the steering wheel.
+LWS_ANGLE outputs the Fault Value, IF:
+?the sensor is not calibrated, OR
+?the sensor has detected an internal failure.
+";
+CM_ SG_ 287 EPS_11F_SWRotationSpeed "The signal LWS_SPEED specifies the current rotation speed of the steering wheel.
+LWS_SPEED outputs the Fault Value, if the sensor has detected an internal failure.
+";
+CM_ SG_ 287 EPS_11F_CalibrationStatus "The signal indicates the calibration status of the steering angle sensor.";
+CM_ SG_ 287 EPS_11F_FailureStatus "The signal indicates the failure status of the steering angle sensor.";
+CM_ SG_ 287 EPS_11F_CheckSum "Byte 1 up to Byte 4 and low nibble of Byte 5 of message
+LWS_Standard is used to calculate the check sum.
+temp_result = Byte 1 XOR Byte 2 XOR Byte 3 XOR Byte 4
+CHK_SUM = higher nibble(temp_result) XOR lower nibble(temp_result) XOR MSG_CNT";
+CM_ SG_ 287 EPS_11F_AliveCounter "The signal indicates a free running message counter, which is incremented by 1 each time a CAN
+message has been transmitted by the sensor.";
+CM_ SG_ 291 ESC_123_HDCCtrlStatus "0x0: HDC Off  (no lamp);
+0x1: HDC On without active braking  (lamp on);
+0x2: HDC On with active braking (lamp flashing);
+0x3: ESP without HDC";
+CM_ SG_ 291 ESC_123_CheckSum "Checksum = (Byte1+Byte2?
+ Byte7) XOR 0xFF
+";
+CM_ SG_ 291 ESC_123_VDCFault "ESP system S6DMs  detected  a Failure  which does not allow a reliable VDC  regulation and is therefore switchedoff fully.
+";
+CM_ SG_ 291 ESC_123_TCSFault "ESP system S6DMs detected  a failure  which does not allow a reliable TCS regulation and is therefore  switched off.";
+CM_ SG_ 496 ESC_1F0_CheckSum "Checksum = (Byte1 + Byte2+ Byte7) XOR 0xFF
+(5BH projects in this state , HA project this state reserve )";
+CM_ SG_ 496 ESC_1F0_WheelSpeedRR "Current wheelspeed
+ information of rear right wheel";
+CM_ SG_ 496 ESC_1F0_WheelSpeedRL "Current wheelspeed
+ information ofrear left wheel";
+CM_ SG_ 496 ESC_1F0_WheelSpeedFR "Current  wheelspeed
+information of front right wheel";
+CM_ SG_ 496 ESC_1F0_WheelSpeedRLStatus "Quality/fault information to Current wheelspeed information of rear left wheel.";
+CM_ SG_ 496 ESC_1F0_WheelSpeedRRStatus "Quality/fault information to Current wheelspeed information of rear right wheel.";
+CM_ SG_ 496 ESC_1F0_WheelSpeedFLStatus "Quality/fault information to Current wheelspeed information of front left  wheel.";
+CM_ SG_ 496 ESC_1F0_WheelSpeedFRStatus "Quality/fault information To Current wheel speed Information of front right wheel.";
+CM_ SG_ 496 ESC_1F0_WheelSpeedFL "Current wheelspeed
+information of Front
+ left wheel.";
+CM_ SG_ 289 ESC_121_CheckSum "Checksum = (Byte1 + Byte2+ Byte7) XOR 0xFF
+(5BH projects in this state , HA project this state reserve )";
+CM_ SG_ 289 ESC_121_ABAavailable "The ABA function is available";
+CM_ SG_ 289 ESC_121_VehicleSpeed "Current vehicle speed.";
+CM_ SG_ 289 ESC_121_VehicleSpeedStatus "Quality/fault information to Current vehicle speed.";
+BA_DEF_  "DBName" STRING ;
+BA_DEF_ BO_  "NmMessage" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagState" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagResponse" ENUM  "No","Yes";
+BA_DEF_ BO_  "DiagRequest" ENUM  "No","Yes";
+BA_DEF_ SG_  "GatewayedSignals" ENUM  "No","Yes";
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 10000;
+BA_DEF_ SG_  "GenSigStartValue" HEX 0 2147483648;
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType";
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 999999;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 1000;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 10000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","NotUsed","NotUsed","NotUsed","NotUsed","Cyclic","NotUsed","IfActive","NoMsgSendType";
+BA_DEF_ BU_  "CANoeStartDelay" INT 0 0;
+BA_DEF_ BU_  "CANoeDrift" INT 0 0;
+BA_DEF_ BU_  "CANoeJitterMin" INT 0 0;
+BA_DEF_ BU_  "CANoeJitterMax" INT 0 0;
+BA_DEF_ BU_  "ECU" STRING ;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BU_  "NodelayerModules" STRING ;
+BA_DEF_ BU_  "ILUsed" ENUM  "No","Yes";
+BA_DEF_  "Manufactor" STRING ;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ EV_  "GenEnvControlType" ENUM  "NoControl","SliderHoriz","SliderVert","PushButton","Edit","BitmapSwitch";
+BA_DEF_ EV_  "GenEnvMsgName" STRING ;
+BA_DEF_ EV_  "GenEnvMsgOffset" INT 0 999999999;
+BA_DEF_ EV_  "GenEnvAutoGenCtrl" ENUM  "No","Yes";
+BA_DEF_  "GenEnvVarEndingDsp" STRING ;
+BA_DEF_  "GenEnvVarEndingSnd" STRING ;
+BA_DEF_  "GenEnvVarPrefix" STRING ;
+BA_DEF_ BO_  "GenMsgAltSetting" STRING ;
+BA_DEF_ BO_  "GenMsgAutoGenDsp" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgAutoGenSnd" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgConditionalSend" STRING ;
+BA_DEF_ BO_  "GenMsgEVName" STRING ;
+BA_DEF_ BO_  "GenMsgPostIfSetting" STRING ;
+BA_DEF_ BO_  "GenMsgPostSetting" STRING ;
+BA_DEF_ BO_  "GenMsgPreIfSetting" STRING ;
+BA_DEF_ BO_  "GenMsgPreSetting" STRING ;
+BA_DEF_ BU_  "GenNodAutoGenSnd" ENUM  "No","Yes";
+BA_DEF_ SG_  "GenSigAltSetting" STRING ;
+BA_DEF_ SG_  "GenSigAssignSetting" STRING ;
+BA_DEF_ SG_  "GenSigAutoGenDsp" ENUM  "No","Yes";
+BA_DEF_ SG_  "GenSigAutoGenSnd" ENUM  "No","Yes";
+BA_DEF_ SG_  "GenSigConditionalSend" STRING ;
+BA_DEF_ SG_  "GenSigEnvVarType" ENUM  "int","float","undef";
+BA_DEF_ SG_  "GenSigEVName" STRING ;
+BA_DEF_ SG_  "GenSigPostIfSetting" STRING ;
+BA_DEF_ SG_  "GenSigPostSetting" STRING ;
+BA_DEF_ SG_  "GenSigPreIfSetting" STRING ;
+BA_DEF_ SG_  "GenSigPreSetting" STRING ;
+BA_DEF_ SG_  "GenSigReceiveSetting" STRING ;
+BA_DEF_ SG_  "SystemSignalLongSymbol" STRING ;
+BA_DEF_DEF_  "DBName" "";
+BA_DEF_DEF_  "NmMessage" "No";
+BA_DEF_DEF_  "DiagState" "No";
+BA_DEF_DEF_  "DiagResponse" "No";
+BA_DEF_DEF_  "DiagRequest" "No";
+BA_DEF_DEF_  "GatewayedSignals" "No";
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_DEF_DEF_  "GenSigSendType" "NoSigSendType";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "GenMsgILSupport" "No";
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "CANoeStartDelay" 0;
+BA_DEF_DEF_  "CANoeDrift" 0;
+BA_DEF_DEF_  "CANoeJitterMin" 0;
+BA_DEF_DEF_  "CANoeJitterMax" 0;
+BA_DEF_DEF_  "ECU" "";
+BA_DEF_DEF_  "NodeLayerModules" "";
+BA_DEF_DEF_  "NodelayerModules" "CANoeILNLVector.dll";
+BA_DEF_DEF_  "ILUsed" "Yes";
+BA_DEF_DEF_  "Manufactor" "GAC";
+BA_DEF_DEF_  "BusType" "";
+BA_DEF_DEF_  "GenEnvControlType" "";
+BA_DEF_DEF_  "GenEnvMsgName" "";
+BA_DEF_DEF_  "GenEnvMsgOffset" 0;
+BA_DEF_DEF_  "GenEnvAutoGenCtrl" "No";
+BA_DEF_DEF_  "GenEnvVarEndingDsp" "Dsp_";
+BA_DEF_DEF_  "GenEnvVarEndingSnd" "_";
+BA_DEF_DEF_  "GenEnvVarPrefix" "Env";
+BA_DEF_DEF_  "GenMsgAltSetting" "";
+BA_DEF_DEF_  "GenMsgAutoGenDsp" "";
+BA_DEF_DEF_  "GenMsgAutoGenSnd" "";
+BA_DEF_DEF_  "GenMsgConditionalSend" "";
+BA_DEF_DEF_  "GenMsgEVName" "";
+BA_DEF_DEF_  "GenMsgPostIfSetting" "";
+BA_DEF_DEF_  "GenMsgPostSetting" "";
+BA_DEF_DEF_  "GenMsgPreIfSetting" "";
+BA_DEF_DEF_  "GenMsgPreSetting" "";
+BA_DEF_DEF_  "GenNodAutoGenSnd" "";
+BA_DEF_DEF_  "GenSigAltSetting" "";
+BA_DEF_DEF_  "GenSigAssignSetting" "";
+BA_DEF_DEF_  "GenSigAutoGenDsp" "";
+BA_DEF_DEF_  "GenSigAutoGenSnd" "";
+BA_DEF_DEF_  "GenSigConditionalSend" "";
+BA_DEF_DEF_  "GenSigEnvVarType" "undef";
+BA_DEF_DEF_  "GenSigEVName" "";
+BA_DEF_DEF_  "GenSigPostIfSetting" "";
+BA_DEF_DEF_  "GenSigPostSetting" "";
+BA_DEF_DEF_  "GenSigPreIfSetting" "";
+BA_DEF_DEF_  "GenSigPreSetting" "";
+BA_DEF_DEF_  "GenSigReceiveSetting" "";
+BA_DEF_DEF_  "SystemSignalLongSymbol" "";
+BA_ "BusType" "CAN";
+BA_ "DBName" "CAN00";
+BA_ "GenMsgILSupport" BO_ 1168 1;
+BA_ "GenMsgCycleTime" BO_ 1168 100;
+BA_ "GenMsgCycleTime" BO_ 1028 100;
+BA_ "GenMsgILSupport" BO_ 1028 1;
+BA_ "GenMsgCycleTime" BO_ 803 100;
+BA_ "GenMsgILSupport" BO_ 803 1;
+BA_ "GenMsgCycleTime" BO_ 337 100;
+BA_ "GenMsgILSupport" BO_ 337 1;
+BA_ "GenMsgCycleTime" BO_ 1189 1000;
+BA_ "GenMsgILSupport" BO_ 1189 1;
+BA_ "GenMsgCycleTime" BO_ 1141 100;
+BA_ "GenMsgILSupport" BO_ 1141 1;
+BA_ "GenMsgCycleTime" BO_ 843 50;
+BA_ "GenMsgILSupport" BO_ 843 1;
+BA_ "GenMsgCycleTime" BO_ 884 20;
+BA_ "GenMsgILSupport" BO_ 884 1;
+BA_ "GenMsgCycleTime" BO_ 213 10;
+BA_ "GenMsgILSupport" BO_ 213 1;
+BA_ "GenMsgILSupport" BO_ 1058 1;
+BA_ "GenMsgCycleTime" BO_ 1058 20;
+BA_ "GenMsgILSupport" BO_ 836 1;
+BA_ "GenMsgCycleTime" BO_ 836 100;
+BA_ "GenMsgILSupport" BO_ 588 1;
+BA_ "GenMsgCycleTime" BO_ 588 1000;
+BA_ "GenMsgILSupport" BO_ 792 1;
+BA_ "GenMsgCycleTime" BO_ 792 20;
+BA_ "GenMsgILSupport" BO_ 944 1;
+BA_ "GenMsgCycleTime" BO_ 944 50;
+BA_ "GenMsgILSupport" BO_ 995 1;
+BA_ "GenMsgSendType" BO_ 995 8;
+BA_ "GenMsgILSupport" BO_ 1074 1;
+BA_ "GenMsgCycleTime" BO_ 1074 1000;
+BA_ "GenMsgILSupport" BO_ 790 1;
+BA_ "GenMsgCycleTime" BO_ 790 20;
+BA_ "GenMsgILSupport" BO_ 985 1;
+BA_ "GenMsgCycleTime" BO_ 985 1000;
+BA_ "GenMsgILSupport" BO_ 301 1;
+BA_ "GenMsgCycleTime" BO_ 301 50;
+BA_ "GenMsgILSupport" BO_ 307 1;
+BA_ "GenMsgCycleTime" BO_ 307 50;
+BA_ "GenMsgILSupport" BO_ 660 1;
+BA_ "GenMsgCycleTime" BO_ 660 50;
+BA_ "GenMsgILSupport" BO_ 576 1;
+BA_ "GenMsgCycleTime" BO_ 576 100;
+BA_ "GenMsgILSupport" BO_ 901 1;
+BA_ "GenMsgSendType" BO_ 901 8;
+BA_ "GenMsgILSupport" BO_ 694 1;
+BA_ "GenMsgCycleTime" BO_ 694 500;
+BA_ "GenMsgILSupport" BO_ 834 1;
+BA_ "GenMsgCycleTime" BO_ 834 20;
+BA_ "GenMsgILSupport" BO_ 544 1;
+BA_ "GenMsgCycleTime" BO_ 544 20;
+BA_ "GenMsgILSupport" BO_ 815 1;
+BA_ "GenMsgCycleTime" BO_ 815 20;
+BA_ "GenMsgILSupport" BO_ 814 1;
+BA_ "GenMsgCycleTime" BO_ 814 20;
+BA_ "GenMsgILSupport" BO_ 813 1;
+BA_ "GenMsgCycleTime" BO_ 813 20;
+BA_ "GenMsgILSupport" BO_ 536 1;
+BA_ "GenMsgCycleTime" BO_ 536 20;
+BA_ "GenMsgILSupport" BO_ 833 1;
+BA_ "GenMsgCycleTime" BO_ 833 50;
+BA_ "GenMsgILSupport" BO_ 547 1;
+BA_ "GenMsgCycleTime" BO_ 547 20;
+BA_ "GenMsgILSupport" BO_ 546 1;
+BA_ "GenMsgCycleTime" BO_ 546 20;
+BA_ "GenMsgILSupport" BO_ 578 1;
+BA_ "GenMsgCycleTime" BO_ 578 20;
+BA_ "GenMsgILSupport" BO_ 287 1;
+BA_ "GenMsgCycleTime" BO_ 287 10;
+BA_ "GenMsgILSupport" BO_ 291 1;
+BA_ "GenMsgCycleTime" BO_ 291 10;
+BA_ "GenMsgILSupport" BO_ 496 1;
+BA_ "GenMsgCycleTime" BO_ 496 20;
+BA_ "GenMsgILSupport" BO_ 289 1;
+BA_ "GenMsgCycleTime" BO_ 289 20;
+BA_ "GenSigStartValue" SG_ 273 MPC_32E_axvCvAim_VSP 100;
+BA_ "GenSigStartValue" SG_ 273 MPC_432_EquipmentACC_VSP 1;
+BA_ "GenSigStartValue" SG_ 273 MPC_1E2_ADAS_AngleReq_VSP 0;
+BA_ "GenSigStartValue" SG_ 273 MPC_32F_AEBaxTarAEB_VSP 32773.4535026628;
+BA_ "GenSigStartValue" SG_ 1168 LBCM_490_CheckSum 0;
+BA_ "GenSigSendType" SG_ 1028 LBCM_404_TempConversion 0;
+BA_ "GenSigStartValue" SG_ 843 MPC_34B_BIT8 255;
+BA_ "GenSigStartValue" SG_ 843 MPC_34B_BIT4 15;
+BA_ "GenSigSendType" SG_ 843 MPC_34B_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 843 MPC_34B_Lane_Curvature 2047.33333333333;
+BA_ "GenSigStartValue" SG_ 843 MPC_34B_LaneDis_Right 2048;
+BA_ "GenSigStartValue" SG_ 843 MPC_34B_LaneDis_Left 2048;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_Target_Type_374s1_S 1;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_BIT2 1;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_BIT8 255;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_BIT1 1;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_Target_Dx 100;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_Target_Dy 120;
+BA_ "GenSigStartValue" SG_ 884 MPC_374_SubID 1;
+BA_ "GenSigSendType" SG_ 884 MPC_374_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 213 ESC_0D5_ImputRodStroke 100;
+BA_ "GenSigStartValue" SG_ 836 BMS_344_BatteryChargerStatus 15;
+BA_ "GenSigSendType" SG_ 792 EPS_318_AliveCounter 7;
+BA_ "GenSigStartValue" SG_ 792 EPS_318_StrngWhlTorqVD 1;
+BA_ "GenSigStartValue" SG_ 792 EPS_318_LKACtrlDlvdValueVD 1;
+BA_ "GenSigStartValue" SG_ 944 SWITCH_3B0_ACCtauGapSet 4;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_Func_Dis_Confm_Button 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_TJA_ICA_SoftKey_Status 0;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_PADDING_BIT16_3 65535;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_PADDING_BIT16_2 16383;
+BA_ "GenSigSendType" SG_ 1074 MPC_432_PADDING_BIT16_1 2;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_PADDING_BIT16_1 63;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_ModuleManufacturer 2;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_IsEquipmentWarningMode 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentTJA_ICA 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentSLA 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentLKS 0;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentLDW 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentHMA 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentFCW 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentAEB 1;
+BA_ "GenSigStartValue" SG_ 1074 MPC_432_EquipmentACC 1;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_PADDING_BIT2_2 3;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_Over_Temperature 0;
+BA_ "GenSigSendType" SG_ 790 MPC_316_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_LaneDepartureAlarmMode 2;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_RSFOutputSpeedLimitUnit 1;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_RSFFunctionStatus 2;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_OutputLKSTorqueRequest 0;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_LDWSensitivity 1;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_LaneAssistModeSta 1;
+BA_ "GenSigStartValue" SG_ 790 MPC_316_HMAStatus 1;
+BA_ "GenSigSendType" SG_ 301 LBCM_12D_PowerSource 7;
+BA_ "GenSigStartValue" SG_ 307 SWITCH_133_Wipergear 1;
+BA_ "GenSigStartValue" SG_ 307 SWITCH_133_TurnLights 1;
+BA_ "GenSigStartValue" SG_ 307 SWITCH_133_RightLightGear 1;
+BA_ "GenSigStartValue" SG_ 307 SWITCH_133_LightGear 1;
+BA_ "GenSigStartValue" SG_ 307 SWITCH_133_HighBeam 1;
+BA_ "GenSigStartValue" SG_ 901 MMI_385_ISLI_SpdLimOffs 9;
+BA_ "GenSigStartValue" SG_ 694 IPK_2B6_Week 7;
+BA_ "GenSigStartValue" SG_ 694 IPK_2B6_Day 1;
+BA_ "GenSigStartValue" SG_ 694 IPK_2B6_Month 1;
+BA_ "GenSigStartValue" SG_ 694 IPK_2B6_Year 1;
+BA_ "GenSigStartValue" SG_ 834 VCU_342_GoalGear 1;
+BA_ "SystemSignalLongSymbol" SG_ 544 ESC_220_RRWheelDriveDirectionSta "ESC_220_RRWheelDriveDirectionStatu";
+BA_ "SystemSignalLongSymbol" SG_ 544 ESC_220_RLWheelDriveDirectionSta "ESC_220_RLWheelDriveDirectionStatu";
+BA_ "SystemSignalLongSymbol" SG_ 544 ESC_220_FRWheelDriveDirectionSta "ESC_220_FRWheelDriveDirectionStatu";
+BA_ "SystemSignalLongSymbol" SG_ 544 ESC_220_FLWheelDriveDirectionSta "ESC_220_FLWheelDriveDirectionStatu";
+BA_ "GenSigStartValue" SG_ 544 ESC_220_VLCInternalTargetAcceler 140;
+BA_ "SystemSignalLongSymbol" SG_ 544 ESC_220_VLCInternalTargetAcceler "ESC_220_VLCInternalTargetAccelerat";
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_LDP_Audio_Break 1;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_PADDING_BIT4_2 15;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_PADDING_BIT8 63;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_PADDING_BIT7 7;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_PADDING_BIT4_1 15;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_PADDING_BIT1 1;
+BA_ "GenSigSendType" SG_ 815 MPC_32F_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 815 MPC_32F_AEBaxTarAEB 32773.4535026628;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_PADDING_BIT1_1 1;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_PADDING_BIT4 15;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_BrakePreferred 0;
+BA_ "GenSigSendType" SG_ 814 MPC_32E_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_ESC_VLC_ShutDownMode 0;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_aDtLowerLimitAxvCv 80;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_axvCvLowerValue 100;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_axvCvUpperValue 100;
+BA_ "GenSigStartValue" SG_ 814 MPC_32E_axvCvAim 100;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_PADDING_BIT4 15;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_PADDING_BIT8 255;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_PADDING_BIT3 7;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_PADDING_BIT1 1;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_SpeedUnit 1;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_AEBState 1;
+BA_ "GenSigSendType" SG_ 813 MPC_32D_CheckSum 2;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_PCW_state 1;
+BA_ "GenSigStartValue" SG_ 813 MPC_32D_TauGapSet 3;
+BA_ "GenSigStartValue" SG_ 547 ESC_223_AYOffset 796;
+BA_ "GenSigStartValue" SG_ 547 ESC_223_AY 796;
+BA_ "GenSigStartValue" SG_ 547 ESC_223_AXOffset 796;
+BA_ "GenSigStartValue" SG_ 547 ESC_223_AX 796;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_ABS_Fault 1;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_EBDFault 1;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_AliveCounter 0;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_YawRateStatus 0;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_YawRateOffset 61;
+BA_ "GenSigStartValue" SG_ 546 ESC_222_YawRate 982;
+BA_ "GenSigStartValue" SG_ 578 VCU_242_AccelerationPedalError 0;
+BA_ "GenSigStartValue" SG_ 287 EPS_11F_BalanceStatus 1;
+BA_ "GenSigStartValue" SG_ 287 EPS_11F_SteeringWheelAngle 0;
+BA_ "GenSigStartValue" SG_ 291 ESC_123_VDCFault 1;
+BA_ "GenSigStartValue" SG_ 291 ESC_123_TCSFault 1;
+BA_ "GenSigStartValue" SG_ 291 ESC_123_ESPOff 0;
+BA_ "GenSigStartValue" SG_ 289 ESC_121_VehicleSpeedStatus 0;
+VAL_ 3221225472 MPC_316_LeftLineTracking_VSP 3 "MPC_316_LeftLineTrackingStatus_Warning" 2 "MPC_316_LeftLineTrackingStatus_Intervention" 1 "MPC_316_LeftLineTrackingStatus_Tracking" 0 "MPC_316_LeftLineTrackingStatus_Null" ;
+VAL_ 3221225472 MPC_32D_PCWPreWarning_VSP 1 "MPC_32D_PCWPreWarning_Warning" 0 "MPC_32D_PCWPreWarning_Normal" ;
+VAL_ 3221225472 MPC_32F_ABARequest_VSP 1 "MPC_32F_ABARequest_Yes" 0 "MPC_32F_ABARequest_No" ;
+VAL_ 3221225472 MPC_32F_ABALevel_VSP 3 "MPC_32F_ABALevel_Level3" 2 "MPC_32F_ABALevel_Level2" 1 "MPC_32F_ABALevel_Level1" 0 "MPC_32F_ABALevel_Level0" ;
+VAL_ 273 MPC_432_EquipmentACC_VSP 1 "MPC_432_EquipmentACC_Yse" 0 "MPC_432_EquipmentACC_No" ;
+VAL_ 273 MPC_1E2_ADAS_AngleReq_St_VSP 3 "MPC_1E2_ADASAngleReqStReserved" 2 "MPC_1E2_ADASAngleReqStActive" 1 "MPC_1E2_ADASAngleReqStReady" 0 "MPC_1E2_ADASAngleReqStInhibited" ;
+VAL_ 273 MPC_32F_AEBDecCtrlRequest_VSP 1 "MPC_32F_AEBDecCtrlRequest_Yes" 0 "MPC_32F_AEBDecCtrlRequest_No" ;
+VAL_ 1168 LBCM_490_DragModeState 3 "LBCM_490_DragModeState_Reserved" 2 "LBCM_490_DragModeState_Quit" 1 "LBCM_490_DragModeState_Entry" 0 "LBCM_490_DragModeState_Invalid" ;
+VAL_ 1028 LBCM_404_TempConversion 1 "Fahrenheit" 0 "Centigrade" ;
+VAL_ 803 LBCM_323_MeterDisplayFault 1 "LBCM_323_MeterDisplayFault_Yes" 0 "LBCM_323_MeterDisplayFault_No" ;
+VAL_ 337 LBCM_151_SpeedUnitSet 3 "LBCM_151_SpeedUnitSet_reserved" 2 "LBCM_151_SpeedUnitSet_mph" 1 "LBCM_151_SpeedUnitSet_kmph" 0 "LBCM_151_SpeedUnitSet_Invalid" ;
+VAL_ 1189 LBCM_4A5_SubID 7 "LBCM_4A5_SubID_0x7" 5 "LBCM_4A5_SubID_0x5" ;
+VAL_ 1141 LBCM_475_WiperSpeed 3 "LBCM_475_WiperSpeed_Fast" 2 "LBCM_475_WiperSpeed_Slow" 1 "LBCM_475_WiperSpeed_Stop" 0 "LBCM_475_WiperSpeed_Null" ;
+VAL_ 843 MPC_34B_LaneType_Right 3 "MPC_34B_LanType_Right_Roadside" 2 "MPC_34B_LanType_Right_Dash" 1 "MPC_34B_LanType_Right_Solid" 0 "MPC_34B_LanType_Right_No" ;
+VAL_ 843 MPC_34B_LaneType_Left 3 "MPC_34B_LanType_Left_Roadside" 2 "MPC_34B_LanType_Left_Dash" 1 "MPC_34B_LanType_Left_Solid" 0 "MPC_34B_LanType_Left_No" ;
+VAL_ 884 MPC_374_Target_Type_374s1_S 1 "MPC_374_Target_Type_374s1_S_TargetLock" 0 "MPC_374_Target_Type_374s1_S_NoTarget" ;
+VAL_ 884 MPC_374_TargetStatus 3 "MPC_374_TargetStatus_Reserve3" 0 "MPC_374_TargetStatus_NonObj" 2 "MPC_374_TargetStatus_Opposite" 1 "MPC_374_TargetStatus_Synclastic" ;
+VAL_ 884 MPC_374_TargetType 8 "MPC_374_TargetType_Reserve8" 7 "MPC_374_TargetType_Reserve7" 6 "MPC_374_TargetType_Reserve6" 0 "MPC_374_TargetType_Reserve0" 5 "MPC_374_TargetType_Animal" 4 "MPC_374_TargetType_Pedestrian" 3 "MPC_374_TargetType_2_Wheeler" 2 "MPC_374_TargetType_Truck" 1 "MPC_374_TargetType_4_Wheeler" ;
+VAL_ 884 MPC_374_SubID 7 "MPC_374_SubID_Reserve7" 6 "MPC_374_SubID_Reserve6" 0 "MPC_374_SubID_Reserve0" 5 "MPC_374_SubID_AEB_Obj" 4 "MPC_374_SubID_FrontObj_2" 3 "MPC_374_SubID_RightObj" 2 "MPC_374_SubID_FrontObj_1" 1 "MPC_374_SubID_LeftObj" ;
+VAL_ 213 ESC_0D5_ImputRodStroke_Status 1 "RodStroke_Status_Invalid" 0 "RodStroke_Status_Valid" ;
+VAL_ 1058 ESC_422_RRWheelPulseCounterValid 1 "ESC_422_RRWheelPulseCounterValid_Invalid" 0 "ESC_422_RRWheelPulseCounterValid_Valid" ;
+VAL_ 1058 ESC_422_RLWheelPulseCounterValid 1 "ESC_422_RLWheelPulseCounterValid_Invalid" 0 "ESC_422_RLWheelPulseCounterValid_Valid" ;
+VAL_ 1058 ESC_422_FRWheelPulseCounterValid 1 "ESC_422_FRWheelPulseCounterValid_Invalid" 0 "ESC_422_FRWheelPulseCounterValid_Valid" ;
+VAL_ 1058 ESC_422_FLWheelPulseCounterValid 1 "ESC_422_FLWheelPulseCounterValid_Invalid" 0 "ESC_422_FLWheelPulseCounterValid_Valid" ;
+VAL_ 836 BMS_344_BatteryChargerStatus 0 "BatteryState_ChargeReday" 15 "BatteryState_Default" 14 "BatteryState_DischargeStop" 13 "BatteryState_DischargeReady" 12 "BatteryState_DischargeFinished" 11 "BatteryState_ConnectTimeOut" 10 "BatteryState_VehicleDischarging" 9 "BatteryState_AppointmentWaiting" 8 "BatteryState_ACModuleFault" 7 "BatteryState_ChargeMuduleFault" 6 "BatteryState_ChargeSocketFault" 5 "BatteryState_C10ChargeFault" 4 "BatteryState_ChargeQuit" 3 "BatteryState_Discharing" 2 "BatteryState_ChargeFinished" 1 "BatteryState_Charging" ;
+VAL_ 588 EPS_24C_StreeringModeStatus 7 "EPS_24C_StreeringModeStatus_Reserve7" 6 "EPS_24C_StreeringModeStatus_Reserve6" 5 "EPS_24C_StreeringModeStatus_Reserve5" 4 "EPS_24C_StreeringModeStatus_MovingPlus" 3 "EPS_24C_StreeringModeStatus_Moving" 2 "EPS_24C_StreeringModeStatus_ComfortPlus" 1 "EPS_24C_StreeringModeStatus_Comfort" 0 "EPS_24C_StreeringModeStatus_Invalid" ;
+VAL_ 792 EPS_318_StrngWhlTorqVD 1 "EPS_318_StrngWhlTorqVD_Valid" 0 "EPS_318_StrngWhlTorqVD_Invalid" ;
+VAL_ 792 EPS_318_LKACtrlDlvdValueVD 1 "EPS_318_LKACtrlDlvdValueVD_Valid" 0 "EPS_318_LKACtrlDlvdValueVD_Invalid" ;
+VAL_ 792 EPS_318_EPSLKACtrlSt 7 "EPS_318_EPSLKACtrlSt_Reserve7" 6 "EPS_318_EPSLKACtrlSt_Reserve6" 5 "EPS_318_EPSLKACtrlSt_Reserve5" 4 "EPS_318_EPSLKACtrlSt_PermFailed" 3 "EPS_318_EPSLKACtrlSt_TemFailed" 2 "EPS_318_EPSLKACtrlSt_Active " 1 "EPS_318_EPSLKACtrlSt_Ready " 0 "EPS_318_EPSLKACtrlSt_UnReady " ;
+VAL_ 944 SWITCH_3B0_ACCSwitch 1 "SWITCH_3B0_ACCSwitch_SwitchPress" 0 "SWITCH_3B0_ACCSwitch_Invalid" ;
+VAL_ 944 SWITCH_3B0_LaneKeep 1 "SWITCH_3B0_LaneKeep_Operate" 0 "SWITCH_3B0_LaneKeep_NoOperate" ;
+VAL_ 944 SWITCH_3B0_ACCtauGapSet 7 "SWITCH_3B0_ACCtauGapSet_Res7" 6 "SWITCH_3B0_ACCtauGapSet_Res6" 5 "SWITCH_3B0_ACCtauGapSet_Res5" 4 "SWITCH_3B0_ACCtauGapSet_Invalid" 3 "SWITCH_3B0_ACCtauGapSet_Gear4" 2 "SWITCH_3B0_ACCtauGapSet_Gear3" 1 "SWITCH_3B0_ACCtauGapSet_Gear2" 0 "SWITCH_3B0_ACCtauGapSet_Gear1" ;
+VAL_ 944 SWITCH_3B0_ACCSwitchMode 1 "SWITCH_3B0_ACCSwitchMode_Handle" 0 "SWITCH_3B0_ACCSwitchMode_Key" ;
+VAL_ 944 SWITCH_3B0_ACCSet 1 "SWITCH_3B0_ACCSet_PushDown" 0 "SWITCH_3B0_ACCSet_Invalid" ;
+VAL_ 944 SWITCH_3B0_ACCResume 3 "SWITCH_3B0_ACCResume_Reserved3" 2 "SWITCH_3B0_ACCResume_Reserved2" 1 "SWITCH_3B0_ACCResume_Reset" 0 "SWITCH_3B0_ACCResume_Init" ;
+VAL_ 944 SWITCH_3B0_DistanceMinus 1 "SWITCH_3B0_DistanceMinus_Valid" 0 "SWITCH_3B0_DistanceMinus_Invalid" ;
+VAL_ 944 SWITCH_3B0_DistancePlus 1 "SWITCH_3B0_DistanceAdd_Valid" 0 "SWITCH_3B0_DistanceAdd_Invalid" ;
+VAL_ 944 SWITCH_3B0_ACCSwitchError 3 "SWITCH_3B0_ACCSwitchError_Reserved2" 2 "SWITCH_3B0_ACCSwitchError_Reserved1" 1 "SWITCH_3B0_ACCSwitchError_Normal" 0 "SWITCH_3B0_ACCSwitchError_Invalid " ;
+VAL_ 944 SWITCH_3B0_ACCDeactivate 3 "SWITCH_3B0_ACCDeactivate_Reserved3" 2 "SWITCH_3B0_ACCDeactivate_Reserved2" 1 "SWITCH_3B0_ACCDeactivate_Press" 0 "SWITCH_3B0_ACCDeactivate_NoPress" ;
+VAL_ 944 SWITCH_3B0_ICCSwitch 3 "Switch_3B0_ICCSwitch_Reserved3" 2 "Switch_3B0_ICCSwitch_Reserved2" 1 "Switch_3B0_ICCSwitch_CancelOperate" 0 "Switch_3B0_ICCSwitch_NoOperate" ;
+VAL_ 944 SWITCH_3B0_ACCVSet 7 "SWITCH_3B0_ACCVSet_Reserve3" 6 "SWITCH_3B0_ACCVSet_Reserve2" 5 "SWITCH_3B0_ACCVSet_Reserve1" 4 "SWITCH_3B0_ACCVSet_AccSecGeer" 3 "SWITCH_3B0_ACCVSet_AccFirstGeer" 2 "SWITCH_3B0_ACCVSet_DecSecGeer" 1 "SWITCH_3B0_ACCVSet_DecFirstGeer" 0 "SWITCH_3B0_ACCVSet_Init" ;
+VAL_ 995 MMI_3E3_SafetyAssistResetSwitch 1 "VtSig_MMI_3E3_SAResetSwitch_Valid" 0 "VtSig_MMI_3E3_SAResetSwitch_Invalid" ;
+VAL_ 995 MMI_3E3_LaneAssistResetSwitch 1 "VtSig_MMI_3E3_LAResetSwitch_Valid" 0 "VtSig_MMI_3E3_LAResetSwitch_Invalid" ;
+VAL_ 995 MMI_3E3_DriverAssistResetSwitch 1 "VtSig_MMI_3E3_DAResetSwitch_Valid" 0 "VtSig_MMI_3E3_DAResetSwitch_Invalid" ;
+VAL_ 995 MMI_3E3_ResetSwitch 3 "MMI_3E3_ResetSwitch_Reserve" 2 "MMI_3E3_ResetSwitch_Cancel " 1 "MMI_3E3_ResetSwitch_Ok" 0 "MMI_3E3_ResetSwitch_Invalid" ;
+VAL_ 1074 MPC_432_Func_Dis_Confm_Button 3 "MPC_432_DisConfmButton_Reserved" 2 "MPC_432_DisConfmButton_Other" 1 "MPC_432_DisConfmButton_Europe" 0 "MPC_432_DisConfmButton_Invalid" ;
+VAL_ 1074 MPC_432_Meter_Display_Mode 1 "MPC_432_MeterDisplayModeThree" 0 "MPC_432_MeterDisplayModeSingle" ;
+VAL_ 1074 MPC_432_FCW_UI_Assemble_Status 1 "MPC_432_FCWAssembleStatus_Old" 0 "MPC_432_FCWAssembleStatus_New" ;
+VAL_ 1074 MPC_432_ESA_Assemble_Status 1 "MPC_432_ESAAssembleStatus_No" 0 "MPC_432_ESAAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_ISLC_Assemble_Status 1 "MPC_432_ISLCAssembleStatus_No" 0 "MPC_432_ISLCAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_TLA_Assemble_Status 1 "MPC_432_TLAAssembleStatus_No" 0 "MPC_432_TLAAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_ILCA_Assemble_Status 1 "MPC_432_ILCAAssembleStatus_No" 0 "MPC_432_ILCAAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_HNP_Assemble_Status 1 "MPC_432_HNPAssembleStatus_No" 0 "MPC_432_HNPAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_ISLI_Assemble_Status 1 "MPC_432_ISLIAssembleStatus_No" 0 "MPC_432_ISLIAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_FCTB_Assemble_Status 1 "MPC_432_FCTBAssembleStatus_No" 0 "MPC_432_FCTBAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_FCTA_Assemble_Status 1 "MPC_432_FCTAAssembleStatus_No" 0 "MPC_432_FCTAAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_ELK_Assemble_Status 1 "MPC_432_ELKAssembleStatus_No" 0 "MPC_432_ELKAssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_LDP_Assemble_Status 1 "MPC_432_LDP_AssembleStatus_No" 0 "MPC_432_LDP_AssembleStatus_Yes" ;
+VAL_ 1074 MPC_432_TJA_ICA_SoftKey_Status 1 "VtSig_MPC_432_TJA_ICA_SoftKey_Status_YES" 0 "VtSig_MPC_432_TJA_ICA_SoftKey_Status_No" ;
+VAL_ 1074 MPC_432_ModuleManufacturer 2 "MPC_432_ModuleManufacturer_Veoneer" 1 "MPC_432_ModuleManufacturer_Bosch" 0 "MPC_432_ModuleManufacturer_InnerDepFifteen" ;
+VAL_ 1074 MPC_432_IsEquipmentWarningMode 1 "MPC_432_IsEquipmentWarningMode_Yes" 0 "MPC_432_IsEquipmentWarningMode_No" ;
+VAL_ 1074 MPC_432_EquipmentTJA_ICA 1 "MPC_432_EquipmentTJA_ICA_Yes" 0 "MPC_432_EquipmentTJA_ICA_No" ;
+VAL_ 1074 MPC_432_EquipmentSLA 1 "MPC_432_EquipmentSLA_Yes" 0 "MPC_432_EquipmentSLA_No" ;
+VAL_ 1074 MPC_432_EquipmentLKS 1 "MPC_432_EquipmentLKS_Yes" 0 "MPC_432_EquipmentLKS_No" ;
+VAL_ 1074 MPC_432_EquipmentLDW 1 "MPC_432_EquipmentLDW_Yes" 0 "MPC_432_EquipmentLDW_No" ;
+VAL_ 1074 MPC_432_EquipmentHMA 1 "MPC_432_EquipmentHMA_Yes" 0 "MPC_432_EquipmentHMA_No" ;
+VAL_ 1074 MPC_432_EquipmentFCW 1 "MPC_432_EquipmentFCW_Yes" 0 "MPC_432_EquipmentFCW_No" ;
+VAL_ 1074 MPC_432_EquipmentAEB 1 "MPC_432_EquipmentAEB_Yes" 0 "MPC_432_EquipmentAEB_No" ;
+VAL_ 1074 MPC_432_EquipmentACC 1 "MPC_432_EquipmentACC_Yse" 0 "MPC_432_EquipmentACC_No" ;
+VAL_ 790 MPC_316_FuncCameraBlocked 1 "MPC_316_FuncCameraBlocked_Blocked" 0 "MPC_316_FuncCameraBlocked_Normal" ;
+VAL_ 790 MPC_316_ACC_AEBCameraBlocked 1 "MPC_316_ACC_AEBCameraBlocked_Blocked" 0 "MPC_316_ACC_AEBCameraBlocked_Normal" ;
+VAL_ 790 MPC_316_Over_Temperature 1 "MPC_316_Over_Temp_Overheat" 0 "MPC_316_Over_Temp_Normal" ;
+VAL_ 790 MPC_316_LaneDepartureAlarmMode 3 "MPC_316_LaneDeviationAlarmModel_Reserve3" 2 "MPC_316_LaneDeviationAlarmModel_ShakeAndVoice" 1 "MPC_316_LaneDeviationAlarmModel_Voice" 0 "MPC_316_LaneDeviationAlarmModel_Shake" ;
+VAL_ 790 MPC_316_RSFOutputSpeedLimit 27 "MPC_316_RSFOutputSpeedLimit_SPL130" 26 "MPC_316_RSFOutputSpeedLimit_SPL125" 25 "MPC_316_RSFOutputSpeedLimit_SPL120" 24 "MPC_316_RSFOutputSpeedLimit_SPL115" 23 "MPC_316_RSFOutputSpeedLimit_SPL110" 22 "MPC_316_RSFOutputSpeedLimit_SPL105" 21 "MPC_316_RSFOutputSpeedLimit_SPL100" 20 "MPC_316_RSFOutputSpeedLimit_SPL95" 19 "MPC_316_RSFOutputSpeedLimit_SPL90" 18 "MPC_316_RSFOutputSpeedLimit_SPL85" 17 "MPC_316_RSFOutputSpeedLimit_SPL80" 16 "MPC_316_RSFOutputSpeedLimit_SPL75" 15 "MPC_316_RSFOutputSpeedLimit_SPL70" 14 "MPC_316_RSFOutputSpeedLimit_SPL65" 13 "MPC_316_RSFOutputSpeedLimit_SPL60" 12 "MPC_316_RSFOutputSpeedLimit_SPL55" 11 "MPC_316_RSFOutputSpeedLimit_SPL50" 10 "MPC_316_RSFOutputSpeedLimit_SPL45" 9 "MPC_316_RSFOutputSpeedLimit_SPL40" 8 "MPC_316_RSFOutputSpeedLimit_SPL35" 7 "MPC_316_RSFOutputSpeedLimit_SPL30" 6 "MPC_316_RSFOutputSpeedLimit_SPL25" 5 "MPC_316_RSFOutputSpeedLimit_SPL20" 4 "MPC_316_RSFOutputSpeedLimit_SPL15" 3 "MPC_316_RSFOutputSpeedLimit_SPL10" 2 "MPC_316_RSFOutputSpeedLimit_SPL5" 1 "MPC_316_RSFOutputSpeedLimit_Cancelled" 0 "MPC_316_RSFOutputSpeedLimit_Null" ;
+VAL_ 790 MPC_316_TJA_ICAFunctionStatus 7 "MPC_316_TJA_ICAFunctionStatus_Reserve7" 6 "MPC_316_TJA_ICAFunctionStatus_Reserve6" 5 "MPC_316_TJA_ICAFunctionStatus_Reserve5" 4 "MPC_316_TJA_ICAFunctionStatus_Fault" 3 "MPC_316_TJA_ICAFunctionStatus_Active2" 2 "MPC_316_TJA_ICAFunctionStatus_Active1" 1 "MPC_316_TJA_ICAFunctionStatus_Passive" 0 "MPC_316_TJA_ICAFunctionStatus_Off" ;
+VAL_ 790 MPC_316_RSFOutputSpeedLimitUnit 3 "MPC_316_RSFOutputSpeedLimitUnit_Reserve3" 2 "MPC_316_RSFOutputSpeedLimitUnit_MPH" 1 "MPC_316_RSFOutputSpeedLimitUnit_KMH" 0 "MPC_316_RSFOutputSpeedLimitUnit_Null" ;
+VAL_ 790 MPC_316_RSFFunctionStatus 7 "MPC_316_RSFFunctionStatus_Reserve7" 6 "MPC_316_RSFFunctionStatus_Reserve6" 5 "MPC_316_RSFFunctionStatus_CameraBlocked" 4 "MPC_316_RSFFunctionStatus_Defect " 3 "MPC_316_RSFFunctionStatus_NavigationOnly" 2 "MPC_316_RSFFunctionStatus_Vision" 1 "MPC_316_RSFFunctionStatus_Fusion" 0 "MPC_316_RSFFunctionStatus_Off" ;
+VAL_ 790 MPC_316_LKSTorqueRequestStaus 3 "MPC_316_LKSTorqueRequestStaus_Reserve3" 2 "MPC_316_LKSTorqueRequestStaus_Active" 1 "MPC_316_LKSTorqueRequestStaus_Ready" 0 "MPC_316_LKSTorqueRequestStaus_Inhibited" ;
+VAL_ 790 MPC_316_LDWFault 1 "MPC_316_LDWFault_Fault" 0 "MPC_316_LDWFault_Normal" ;
+VAL_ 790 MPC_316_LKSFault 1 "MPC_316_LKSFault_Fault" 0 "MPC_316_LKSFault_Normal" ;
+VAL_ 790 MPC_316_LKS_LDWCameraBlocked 1 "MPC_316_LKS_LDWCameraBlocked_Blocked" 0 "MPC_316_LKS_LDWCameraBlocked_Normal" ;
+VAL_ 790 MPC_316_TakeOverRequestToDriver 1 "MPC_316_TakeOverRequestToDriver_Active" 0 "MPC_316_TakeOverRequestToDriver_InActive" ;
+VAL_ 790 MPC_316_LDWSensitivity 3 "MPC_316_LDWSensitivity_Reserve3" 2 "MPC_316_LDWSensitivity_Reserve2" 1 "MPC_316_LDWSensitivity_High" 0 "MPC_316_LDWSensitivity_Low" ;
+VAL_ 790 MPC_316_LaneAssistModeSta 3 "MPC_316_LaneAssistModeSta_Reserved3" 2 "MPC_316_LaneAssistModeSta_LDP" 1 "MPC_316_LaneAssistModeSta_Deviate" 0 "MPC_316_LaneAssistModeSta_Off" ;
+VAL_ 790 MPC_316_RightLlineTrackingStatus 3 "MPC_316_RightLlineTrackingStatus_Warning" 2 "MPC_316_RightLlineTrackingStatus_Intervention" 1 "MPC_316_RightLlineTrackingStatus_Tracking" 0 "MPC_316_RightLlineTrackingStatus_Null" ;
+VAL_ 790 MPC_316_LeftLineTrackingStatus 3 "MPC_316_LeftLineTrackingStatus_Warning" 2 "MPC_316_LeftLineTrackingStatus_Intervention" 1 "MPC_316_LeftLineTrackingStatus_Tracking" 0 "MPC_316_LeftLineTrackingStatus_Null" ;
+VAL_ 790 MPC_316_HMAHighBeamRequest 1 "MPC_316_HMAHighBeamRequest_High" 0 "MPC_316_HMAHighBeamRequest_Low" ;
+VAL_ 790 MPC_316_HMAStatus 7 "MPC_316_HMAStatus_Reserve7" 6 "MPC_316_HMAStatus_Reserve6" 5 "MPC_316_HMAStatus_CameraBlocked" 4 "MPC_316_HMAStatus_Fault" 3 "MPC_316_HMAStatus_Active" 2 "MPC_316_HMAStatus_Standby" 1 "MPC_316_HMAStatus_Passive" 0 "MPC_316_HMAStatus_Off" ;
+VAL_ 985 LBCM_3D9_SubID 5 "LBCM_3D9_SubID_0x05" ;
+VAL_ 301 LBCM_12D_PowerSource 7 "LBCM_12D_PowerSource_Reserved4" 6 "LBCM_12D_PowerSource_Reserved3" 5 "LBCM_12D_PowerSource_Reserved2" 4 "LBCM_12D_PowerSource_Reserved1" 3 "LBCM_12D_PowerSource_On" 2 "LBCM_12D_PowerSource_Acc" 1 "LBCM_12D_PowerSource_Off" 0 "LBCM_12D_PowerSource_Invalid" ;
+VAL_ 307 SWITCH_133_Wipergear 15 "SWITCH_133_Wipergear_ReservedF" 14 "SWITCH_133_Wipergear_ReservedE" 13 "SWITCH_133_Wipergear_ReservedD" 12 "SWITCH_133_Wipergear_ReservedC" 11 "SWITCH_133_Wipergear_ReservedB" 10 "SWITCH_133_Wipergear_Auto" 9 "SWITCH_133_Wipergear_Fast" 8 "SWITCH_133_Wipergear_Slow" 7 "SWITCH_133_Wipergear_Shift4" 6 "SWITCH_133_Wipergear_Shift3" 5 "SWITCH_133_Wipergear_Shift2" 4 "SWITCH_133_Wipergear_Shift1" 3 "SWITCH_133_Wipergear_Press" 2 "SWITCH_133_Wipergear_Click" 1 "SWITCH_133_Wipergear_Off" 0 "SWITCH_133_Wipergear_Reserved0" ;
+VAL_ 307 SWITCH_133_TurnLights 7 "SWITCH_133_TurnLights_Reserved7" 6 "SWITCH_133_TurnLights_Reserved6" 5 "SWITCH_133_TurnLights_RightLong" 4 "SWITCH_133_TurnLights_RightShort" 3 "SWITCH_133_TurnLights_LeftLong" 2 "SWITCH_133_TurnLights_LeftShort" 1 "SWITCH_133_TurnLights_Off" 0 "SWITCH_133_TurnLights_Invalid" ;
+VAL_ 307 SWITCH_133_RightLightGear 3 "RightLightGear_Rear_Fog" 2 "RightLightGear_All_Weather" 1 "RightLightGear_Off" 0 "RightLightGear_Invalid" ;
+VAL_ 307 SWITCH_133_LightGear 7 "SWITCH_133_LightGear_Reserved7" 6 "SWITCH_133_LightGear_Reserved6" 5 "SWITCH_133_LightGear_Reserved5" 4 "SWITCH_133_LightGear_LowBeam" 3 "SWITCH_133_LightGear_LittleBeam" 2 "SWITCH_133_LightGear_Auto" 1 "SWITCH_133_LightGear_Off" 0 "SWITCH_133_LightGear_Invalid" ;
+VAL_ 307 SWITCH_133_HighBeam 3 "SWITCH_133_HighBeam_Overtake" 2 "SWITCH_133_HighBeam_High" 1 "SWITCH_133_HighBeam_Off" 0 "SWITCH_133_HighBeam_Invalid" ;
+VAL_ 660 LBCM_294_EmergencyAlarmValid 1 "EmergencyAlarmValidBit_Invalid" 0 "EmergencyAlarmValidBit_Valid" ;
+VAL_ 660 LBCM_294_EmergencyAlarmStatus 3 "EmergencyAlarmStatus_Reserve" 2 "EmergencyAlarmStatus_On" 1 "EmergencyAlarmStatus_Off " 0 "EmergencyAlarmStatus_Invalid  " ;
+VAL_ 660 LBCM_294_FrontHatchStatusValid 1 "FrontHatchStatusValidBit_Invalid" 0 "FrontHatchStatusValidBit_Valid" ;
+VAL_ 660 LBCM_294_FrontHatchState 3 "FrontHatchState_Reserve3" 2 "FrontHatchState_On" 1 "FrontHatchState_Off" 0 "FrontHatchState_Invalid" ;
+VAL_ 660 LBCM_294_BackDoorState 3 "LBCM_294_BDS_Reserve3" 2 "LBCM_294_BDS_On" 1 "LBCM_294_BDS_Off" 0 "LBCM_294_BDS_Invalid" ;
+VAL_ 660 LBCM_294_SeatBeltStatusValid 1 "SeatBeltStatusValidBit_Invalid" 0 "SeatBeltStatusValidBit_Valid" ;
+VAL_ 660 LBCM_294_DriverSeatBeltStatus 3 "DriverSeatBeltStatus_Reserve" 2 "DriverSeatBeltStatus_Locked" 1 "DriverSeatBeltStatus_Unlock" 0 "DriverSeatBeltStatus_Invalid" ;
+VAL_ 660 LBCM_294_BackDoorStatusValid 1 "LBCM_294_BDSVB_Invalid" 0 "LBCM_294_BDSVB_Valid" ;
+VAL_ 660 LBCM_294_LeftFrontDoorValid 1 "LeftFrontDoorValidBit_Invalid" 0 "LeftFrontDoorValidBit_Valid" ;
+VAL_ 660 LBCM_294_LeftBackDoorValid 1 "LeftBackDoorValidBit_Invalid" 0 "LeftBackDoorValidBit_Valid" ;
+VAL_ 660 LBCM_294_RightFrontDoorValid 1 "RightFrontDoorValidBit_Invalid" 0 "RightFrontDoorValidBit_Valid" ;
+VAL_ 660 LBCM_294_RightBackDoorValid 1 "RightBackDoorValidBit_Invalid" 0 "RightBackDoorValidBit_Valid" ;
+VAL_ 660 LBCM_294_RightBackDoorState 3 "RightBackDoorStat_Reserve" 2 "RightBackDoorStat_On" 1 "RightBackDoorStat_Off" 0 "RightBackDoorStat_Invalid" ;
+VAL_ 660 LBCM_294_RightFrontDoorState 3 "RightFrontDoorState_Reserve" 2 "RightFrontDoorState_On" 1 "RightFrontDoorState_Off" 0 "RightFrontDoorState_Invalid" ;
+VAL_ 660 LBCM_294_LeftBackDoorState 3 "LeftBackDoorState_Reserve" 2 "LeftBackDoorState_On" 1 "LeftBackDoorState_Off" 0 "LeftBackDoorState_Invalid" ;
+VAL_ 660 LBCM_294_LeftFrontDoorState 3 "LeftFrontDoorState_Reserve" 2 "LeftFrontDoorState_On" 1 "LeftFrontDoorState_Off" 0 "LeftFrontDoorState_Invalid" ;
+VAL_ 576 VCU_240_TargetPavementModel 7 "TargetPavementModel_Reserved7" 6 "TargetPavementModel_Reserved6" 5 "TargetPavementModel_Reserved5" 4 "TargetPavementModel_Sandy" 3 "TargetPavementModel_Muddy" 2 "TargetPavementModel_Grass" 1 "TargetPavementModel_Normal" 0 "TargetPavementModel_Invalid" ;
+VAL_ 576 VCU_240_ActualPavementModel 7 "VCU_240_ActualPavementModel_Reserve7" 6 "VCU_240_ActualPavementModel_Reserve6" 5 "VCU_240_ActualPavementModel_Reserve5" 4 "VCU_240_ActualPavementModel_Sandy" 3 "VCU_240_ActualPavementModel_Mgr" 2 "VCU_240_ActualPavementModel_Ggs" 1 "VCU_240_ActualPavementModel_Normal" 0 "VCU_240_ActualPavementModel_Invalid" ;
+VAL_ 576 VCU_240_PowerUnitState 3 "VCU_240_PowerUnitState_Reserve3" 2 "VCU_240_PowerUnitState_Fault" 1 "VCU_240_PowerUnitState_EVLimited" 0 "VCU_240_PowerUnitState_Normal" ;
+VAL_ 901 MMI_385_TJA_ICAswitch 3 "MMI_385_TJA_ICAswitch_Reserved" 2 "MMI_385_TJA_ICAswitch_SwitchOn" 1 "MMI_385_TJA_ICAswitch_SwitchOff" 0 "MMI_385_TJA_ICAswitch_Invalid" ;
+VAL_ 901 MMI_385_ELKA_Enable 3 "MMI_385_ELKA_Enable_Reserved" 2 "MMI_385_ELKA_Enable_SwitchOn" 1 "MMI_385_ELKA_Enable_SwitchOff" 0 "MMI_385_ELKA_Enable_Invalid" ;
+VAL_ 901 MMI_385_ISLI_SpdLimOffs 9 "MMI_385_ISLI_SpdLimOffs_Reserved" 8 "MMI_385_ISLI_SpdLimOffs_Inc5MPH" 7 "MMI_385_ISLI_SpdLimOffs_Inc3MPH" 6 "MMI_385_ISLI_SpdLimOffs_3MPH" 5 "MMI_385_ISLI_SpdLimOffs_5MPH" 4 "MMI_385_ISLI_SpdLimOffs_Inc10KPH" 3 "MMI_385_ISLI_SpdLimOffs_Inc5KPH" 2 "MMI_385_ISLI_SpdLimOffs_5KPH" 1 "MMI_385_ISLI_SpdLimOffs_10KPH" 0 "MMI_385_ISLI_SpdLimOffs_0KPH" ;
+VAL_ 901 MMI_385_ISLI_Switch 3 "MMI_385_ISLI_Switch_Reserved" 2 "MMI_385_ISLI_Switch_On" 1 "MMI_385_ISLI_Switch_Off" 0 "MMI_385_ISLI_Switch_Invalid" ;
+VAL_ 901 MMI_385_LDWWarningMode 3 "MMI_385_LDWWarningMode_ShakeAndVoice" 2 "MMI_385_LDWWarningMode_Voice" 1 "MMI_385_LDWWarningMode_Shake" 0 "MMI_385_LDWWarningMode_Invalid" ;
+VAL_ 901 MMI_385_LKSEnable 14 "MMI_385_LKSEnable_ReserveE" 12 "MMI_385_LKSEnable_ReserveC" 10 "MMI_385_LKSEnable_ReserveA" 8 "MMI_385_LKSEnable_Reserve8" 6 "MMI_385_LKSEnable_Reserve6" 15 "MMI_385_LKSEnable_ReserveF" 13 "MMI_385_LKSEnable_ReserveD" 11 "MMI_385_LKSEnable_ReserveB" 9 "MMI_385_LKSEnable_Reserve9" 7 "MMI_385_LKSEnable_Reserve7" 5 "MMI_385_LKSEnable_LaneDepartPre" 4 "MMI_385_LKSEnable_Reserve4" 3 "MMI_385_LKSEnable_Reserve3" 2 "MMI_385_LKSEnable_Deviate" 1 "MMI_385_LKSEnable_Off" 0 "MMI_385_LKSEnable_Invalid" ;
+VAL_ 901 MMI_385_ADAS_SensitivityReq 3 "MMI_385_ADAS_SensitivityReq_Reserve" 2 "MMI_385_ADAS_SensitivityReq_High" 1 "MMI_385_ADAS_SensitivityReq_Low" 0 "MMI_385_ADAS_SensitivityReq_Invalid " ;
+VAL_ 901 MMI_385_AEBEnable 3 "MMI_385_AEBEnable_Reserve3" 2 "MMI_385_AEBEnable_On" 1 "MMI_385_AEBEnable_Off" 0 "MMI_385_AEBEnable_Invalid" ;
+VAL_ 901 MMI_385_PCWSwitch 3 "MMI_385_PCWSwitch_Reserve3" 2 "MMI_385_PCWSwitch_On" 1 "MMI_385_PCWSwitch_Off" 0 "MMI_385_PCWSwitch_Invalid" ;
+VAL_ 901 MMI_385_SLASwitch 3 "MMI_385_SLASwitch_Reserve" 2 "MMI_385_SLASwitch_On" 1 "MMI_385_SLASwitch_Off" 0 "MMI_385_SLASwitch_Invalid" ;
+VAL_ 901 MMI_385_HMASwitch 3 "MMI_385_HMASwitch_Reserve" 2 "MMI_385_HMASwitch_On" 1 "MMI_385_HMASwitch_Off" 0 "MMI_385_HMASwitch_Invalid " ;
+VAL_ 694 IPK_2B6_Week 7 "IPK_2B6_Week_Sun" 6 "IPK_2B6_Week_Sat" 5 "IPK_2B6_Week_Fri" 4 "IPK_2B6_Week_Thurs" 3 "IPK_2B6_Week_Wed" 2 "IPK_2B6_Week_Tues" 1 "IPK_2B6_Week_Mon" 0 "IPK_2B6_Week_Reserved" ;
+VAL_ 834 VCU_342_GoalGear 15 "GoalGear_Reserved15" 14 "GoalGear_Reserved14" 13 "GoalGear_Reserved13" 12 "GoalGear_Reserved12" 11 "GoalGear_Reserved11" 10 "GoalGear_Reserved10" 9 "GoalGear_Reserved9" 8 "GoalGear_Reserved8" 7 "GoalGear_Reserved7" 6 "GoalGear_Reserved6" 5 "GoalGear_Reserved5" 4 "GoalGear_D" 3 "GoalGear_N" 2 "GoalGear_R" 1 "GoalGear_P" 0 "GoalGear_Reserved0" ;
+VAL_ 834 VCU_342_VehicleRunMode 3 "VCU_342_VehicleRunMode_Reserve3" 2 "VCU_342_VehicleRunMode_Moving" 1 "VCU_342_VehicleRunMode_Economic" 0 "VCU_342_VehicleRunMode_Reserve0" ;
+VAL_ 834 VCU_342_ThrottleDepthValid 1 "VCU_342_ThrottleDepthValidBit_Valid" 0 "VCU_342_ThrottleDepthValidBit_Invalid" ;
+VAL_ 544 ESC_220_VehicleStandstill 3 "VehicleStandstill_Reserve3" 2 "VehicleStandstill_Invalid" 1 "VehicleStandstill_Standstill" 0 "VehicleStandstill_UnStandstill" ;
+VAL_ 544 ESC_220_QDCACC 1 "ESC_220_QDCACC_Error" 0 "ESC_220_QDCACC_NoError" ;
+VAL_ 544 ESC_220_VLCFail 1 "ESC_220_VLCFail_Failure" 0 "ESC_220_VLCFail_Normal" ;
+VAL_ 544 ESC_220_VLCActive 1 "ESC_220_VLCActive_Active" 0 "ESC_220_VLCActive_UnActive" ;
+VAL_ 544 ESC_220_VLCAvailable 1 "ESC_220_VLCAvailable_Yes" 0 "ESC_220_VLCAvailable_Not" ;
+VAL_ 544 ESC_220_ActiveVehicleHold 1 "ESC_220_ActiveVehicleHold_Active" 0 "ESC_220_ActiveVehicleHold_UnActive" ;
+VAL_ 544 ESC_220_RRWheelDriveDirectionSta 1 "ESC_220_RRWheelDriveDirectionStatu_Invalid" 0 "ESC_220_RRWheelDriveDirectionStatu_Valid" ;
+VAL_ 544 ESC_220_RLWheelDriveDirectionSta 1 "ESC_220_RLWheelDriveDirectionStatu_Invalid" 0 "ESC_220_RLWheelDriveDirectionStatu_Valid" ;
+VAL_ 544 ESC_220_FRWheelDriveDirectionSta 1 "ESC_220_FRWheelDriveDirectionStatu_Invalid" 0 "ESC_220_FRWheelDriveDirectionStatu_Valid" ;
+VAL_ 544 ESC_220_FLWheelDriveDirectionSta 1 "ESC_220_FLWheelDriveDirectionStatu_Invalid" 0 "ESC_220_FLWheelDriveDirectionStatu_Valid" ;
+VAL_ 544 ESC_220_ECDTempOff 1 "ESC_220_ECDTempOff_TempTooHigh" 0 "ESC_220_ECDTempOff_NoHigh" ;
+VAL_ 544 ESC_220_NoBrakeForce 1 "ESC_220_NoBrakeForce_NoBrakeForce" 0 "ESC_220_NoBrakeForce_ExitBrakeForce" ;
+VAL_ 544 ESC_220_CDD_Fail 1 "ESC_220_CDD_Fail_Failure" 0 "ESC_220_CDD_Fail_Normal" ;
+VAL_ 544 ESC_220_CDDActive 1 "ESC_220_CDDActive_Active" 0 "ESC_220_CDDActive_UnActive" ;
+VAL_ 544 ESC_220_CDD_Available 1 "ESC_220_CDD_Available_Available" 0 "ESC_220_CDD_Available_UnAvailable" ;
+VAL_ 544 ESC_220_FLWheelDriveDirection 3 "ESC_220_FLWheelDriveDirection_Stop" 2 "ESC_220_FLWheelDriveDirection_Backward" 1 "ESC_220_FLWheelDriveDirection_Forward" 0 "ESC_220_FLWheelDriveDirection_Reserve0" ;
+VAL_ 544 ESC_220_FRWheelDriveDirection 3 "ESC_220_FRWheelDriveDirection_Stop" 2 "ESC_220_FRWheelDriveDirection_Backward" 1 "ESC_220_FRWheelDriveDirection_Forward" 0 "ESC_220_FRWheelDriveDirection_Reserve0" ;
+VAL_ 544 ESC_220_RLWheelDriveDirection 3 "ESC_220_RLWheelDriveDirection_Stop" 2 "ESC_220_RLWheelDriveDirection_Backward" 1 "ESC_220_RLWheelDriveDirection_Forward" 0 "ESC_220_RLWheelDriveDirection_Reserve0" ;
+VAL_ 544 ESC_220_RRWheelDriveDirection 3 "ESC_220_RRWheelDriveDirection_Stop" 2 "ESC_220_RRWheelDriveDirection_Backward" 1 "ESC_220_RRWheelDriveDirection_Forward" 0 "ESC_220_RRWheelDriveDirection_Reserve0" ;
+VAL_ 815 MPC_32F_LDP_Audio_Break 3 "MPC_32F_LDP_Audio_Break_Reserved" 2 "MPC_32F_LDP_Audio_Break_Yes" 1 "MPC_32F_LDP_Audio_Break_No" 0 "MPC_32F_LDP_Audio_Break_Invalid" ;
+VAL_ 815 MPC_32F_ISLC_Warnning 1 "MPC_32F_ISLC_Warnning_Request" 0 "MPC_32F_ISLC_Warnning_NoRequest" ;
+VAL_ 815 MPC_32F_ELK_status 3 "MPC_32F_ELK_status_Failure" 2 "MPC_32F_ELK_status_Active" 1 "MPC_32F_ELK_status_Passive" 0 "MPC_32F_ELK_status_Off" ;
+VAL_ 815 MPC_32F_ISLC_Sts 1 "MPC_32F_ISLC_Sts_On" 0 "MPC_32F_ISLC_Sts_Off" ;
+VAL_ 815 MPC_32F_RequestESCHoldVehicle 1 "MPC_32F_RequestESCHoldVehicle_No" 0 "MPC_32F_RequestESCHoldVehicle_Yes" ;
+VAL_ 815 MPC_32F_EBADecelerationControl 1 "MPC_32F_EBADecelerationControl_Yes" 0 "MPC_32F_EBADecelerationControl_No" ;
+VAL_ 815 MPC_32F_AWBLevel 15 "MPC_32F_AWBLevel_ReserveF" 14 "MPC_32F_AWBLevel_ReserveE" 13 "MPC_32F_AWBLevel_ReserveD" 12 "MPC_32F_AWBLevel_ReserveC" 11 "MPC_32F_AWBLevel_ReserveB" 10 "MPC_32F_AWBLevel_ReserveA" 9 "MPC_32F_AWBLevel_Reserve9" 8 "MPC_32F_AWBLevel_Reserve8" 7 "MPC_32F_AWBLevel_Reserve7" 6 "MPC_32F_AWBLevel_Reserve6" 5 "MPC_32F_AWBLevel_Reserve5" 4 "MPC_32F_AWBLevel_Level4" 3 "MPC_32F_AWBLevel_Level3" 2 "MPC_32F_AWBLevel_Level2" 1 "MPC_32F_AWBLevel_Level1" 0 "MPC_32F_AWBLevel_Null" ;
+VAL_ 815 MPC_32F_AEBDecCtrlRequest 1 "MPC_32F_AEBDecCtrlRequest_Yes" 0 "MPC_32F_AEBDecCtrlRequest_No" ;
+VAL_ 815 MPC_32F_ABALevel 3 "MPC_32F_ABALevel_Level3" 2 "MPC_32F_ABALevel_Level2" 1 "MPC_32F_ABALevel_Level1" 0 "MPC_32F_ABALevel_Level0" ;
+VAL_ 815 MPC_32F_ABARequest 1 "MPC_32F_ABARequest_Yes" 0 "MPC_32F_ABARequest_No" ;
+VAL_ 815 MPC_32F_AWBRequest 1 "MPC_32F_AWBRequest_Yes" 0 "MPC_32F_AWBRequest_No" ;
+VAL_ 815 MPC_32F_Prefill 1 "MPC_32F_Prefill_Yes" 0 "MPC_32F_Prefill_No" ;
+VAL_ 814 MPC_32E_BrakePreferred 1 "MPC_32E_BrakePreferred_Yes" 0 "MPC_32E_BrakePreferred_No" ;
+VAL_ 814 MPC_32E_ACCMode 7 "MPC_32E_ACCMode_Failure" 6 "MPC_32E_ACCMode_Standstill" 5 "MPC_32E_ACCMode_Override" 4 "MPC_32E_ACCMode_BrakeOnly" 3 "MPC_32E_ACCMode_Active" 2 "MPC_32E_ACCMode_StandBy" 1 "MPC_32E_ACCMode_Passive" 0 "MPC_32E_ACCMode_Off" ;
+VAL_ 814 MPC_32E_ACCDecToStopReq 1 "MPC_32E_ACCDecToStopReq_Yes" 0 "MPC_32E_ACCDecToStopReq_No" ;
+VAL_ 814 MPC_32E_ACCDriveOffReq 1 "MPC_32E_ACCDriveOffReq_Yes" 0 "MPC_32E_ACCDriveOffReq_No" ;
+VAL_ 814 MPC_32E_ESC_VLC_ShutDownMode 3 "MPC_32E_ESC_VLC_ShutDownMode_Initial" 2 "MPC_32E_ESC_VLC_ShutDownMode_ImmediateOff" 1 "MPC_32E_ESC_VLC_ShutDownMode_FastOff" 0 "MPC_32E_ESC_VLC_ShutDownMode_SoftOff" ;
+VAL_ 814 MPC_32E_ACC_Minimum_Braking 1 "MPC_32E_ACC_Minimum_Braking_Yes" 0 "MPC_32E_ACC_Minimum_Braking_No" ;
+VAL_ 813 MPC_32D_VRU_FCWError 1 "MPC_32D_VRU_FCWError_CheekVRU" 0 "MPC_32D_VRU_FCWError_Null" ;
+VAL_ 813 MPC_32D_CCR_FCWError 1 "MPC_32D_CCR_FCWError_CheekFCW" 0 "MPC_32D_CCR_FCWError_Null" ;
+VAL_ 813 MPC_32D_CCR_AEBError 1 "MPC_32D_CCR_AEBError_CheekAEB" 0 "MPC_32D_CCR_AEBError_Null" ;
+VAL_ 813 MPC_32D_SpeedUnit 3 "MPC_32D_SpeedUnit_Reserve3" 2 "MPC_32D_SpeedUnit_MPH" 1 "MPC_32D_SpeedUnit_KMH" 0 "MPC_32D_SpeedUnit_Invalid" ;
+VAL_ 813 MPC_32D_AcuteWarning 1 "MPC_32D_AcuteWarning_Warning" 0 "MPC_32D_AcuteWarning_Normal" ;
+VAL_ 813 MPC_32D_AEBState 1 "MPC_32D_AEBState_On" 0 "MPC_32D_AEBState_Off" ;
+VAL_ 813 MPC_32D_ACCTextInfoForDriver 14 "MPC_32D_ACCTextInfoForDriver_CheekESP" 13 "MPC_32D_ACCTextInfoForDriver_CheekEPB" 12 "MPC_32D_ACCTextInfoForDriver_CheekShiftD" 11 "MPC_32D_ACCTextInfoForDriver_CheekDoors" 10 "MPC_32D_ACCTextInfoForDriver_CheekBelt" 9 "MPC_32D_ACCTextInfoForDriver_CheekACC" 8 "MPC_32D_ACCTextInfoForDriver_ACCOff" 7 "MPC_32D_ACCTextInfoForDriver_ACCOn" 6 "MPC_32D_ACCTextInfoForDriver_Reserve6" 5 "MPC_32D_ACCTextInfoForDriver_DriverReq" 4 "MPC_32D_ACCTextInfoForDriver_Accelerating" 3 "MPC_32D_ACCTextInfoForDriver_ACCActived" 2 "MPC_32D_ACCTextInfoForDriver_ACCCanceled" 1 "MPC_32D_ACCTextInfoForDriver_ACCActiveFailure" 0 "MPC_32D_ACCTextInfoForDriver_Null" ;
+VAL_ 813 MPC_32D_TakeOverReq 1 "MPC_32D_TakeOverReq_Valid" 0 "MPC_32D_TakeOverReq_Invalid" ;
+VAL_ 813 MPC_32D_ACCState 1 "MPC_32D_ACCState_On" 0 "MPC_32D_ACCState_Off" ;
+VAL_ 813 MPC_32D_ACCModeDisplay 7 "MPC_32D_ACCModeDisplay_Failure" 6 "MPC_32D_ACCModeDisplay_Reserve6" 5 "MPC_32D_ACCModeDisplay_Override" 4 "MPC_32D_ACCModeDisplay_BrakeOnly" 3 "MPC_32D_ACCModeDisplay_ActiveControl" 2 "MPC_32D_ACCModeDisplay_StandBy" 1 "MPC_32D_ACCModeDisplay_Passive" 0 "MPC_32D_ACCModeDisplay_Off" ;
+VAL_ 813 MPC_32D_PCW_state 1 "MPC_32D_PCW_state_On" 0 "MPC_32D_PCW_state_Off" ;
+VAL_ 813 MPC_32D_PCWLatentWarning 1 "MPC_32D_PCWLatentWarning_Warning" 0 "MPC_32D_PCWLatentWarning_Normal" ;
+VAL_ 813 MPC_32D_PCWPreWarning 1 "MPC_32D_PCWPreWarning_Warning" 0 "MPC_32D_PCWPreWarning_Normal" ;
+VAL_ 813 MPC_32D_DxTarObj 7 "MPC_32D_DxTarObj_Distance7" 6 "MPC_32D_DxTarObj_Distance6" 5 "MPC_32D_DxTarObj_Distance5" 4 "MPC_32D_DxTarObj_Distance4" 3 "MPC_32D_DxTarObj_Distance3" 2 "MPC_32D_DxTarObj_Distance2" 1 "MPC_32D_DxTarObj_Distance1" 0 "MPC_32D_DxTarObj_Distance0" ;
+VAL_ 813 MPC_32D_TauGapSet 7 "MPC_32D_TauGapSet_TauGap7" 6 "MPC_32D_TauGapSet_TauGap6" 5 "MPC_32D_TauGapSet_TauGap5" 4 "MPC_32D_TauGapSet_TauGap4" 3 "MPC_32D_TauGapSet_TauGap3" 2 "MPC_32D_TauGapSet_TauGap2" 1 "MPC_32D_TauGapSet_TauGap1" 0 "MPC_32D_TauGapSet_TauGap0" ;
+VAL_ 813 MPC_32D_ObjValid 1 "MPC_32D_ObjValid_Detected" 0 "MPC_32D_ObjValid_Null" ;
+VAL_ 536 EPB_218_EPBSwitchStatus 3 "EPBSwitchStatus_Reserved" 2 "EPBSwitchStatus_Apply" 1 "EPBSwitchStatus_Release" 0 "EPBSwitchStatus_NotActive" ;
+VAL_ 536 EPB_218_EPBStatus 7 "EPB_218_EPBStatus_Reserved7" 6 "EPB_218_EPBStatus_Reserved6" 5 "EPB_218_EPBStatus_Reserved5" 4 "EPB_218_EPBStatus_Fault" 3 "EPB_218_EPBStatus_Applied" 2 "EPB_218_EPBStatus_Applying" 1 "EPB_218_EPBStatus_Released" 0 "EPB_218_EPBStatus_Releasing" ;
+VAL_ 833 VCU_341_ReadyLight 3 "VCU_341_ReadyLight_Reserve3" 2 "VCU_341_ReadyLight_ReadyToUse" 1 "VCU_341_ReadyLight_Show" 0 "VCU_341_ReadyLight_NotShow" ;
+VAL_ 547 ESC_223_AX_status 1 "ESC_223_AX_status_Valid" 0 "ESC_223_AX_status_Invalid" ;
+VAL_ 547 ESC_223_AY_status 1 "ESC_223_AY_status_Valid" 0 "ESC_223_AY_status_Invalid" ;
+VAL_ 547 ESC_223_AYOffset 32767 "ESC_223_AYOffset_Invalid" ;
+VAL_ 547 ESC_223_AY 32767 "ESC_223_AY_Invalid" ;
+VAL_ 547 ESC_223_AXOffset 32767 "ESC_223_AXOffset_Invalid" ;
+VAL_ 547 ESC_223_AX 32767 "ESC_223_AX_Invalid" ;
+VAL_ 546 ESC_222_DTCActive 1 "ESC_222_DTCActive_Yes" 0 "ESC_222_DTCActive_No" ;
+VAL_ 546 ESC_222_VDCActive 1 "ESC_222_VDCActive_Active" 0 "ESC_222_VDCActive_UnActive" ;
+VAL_ 546 ESC_222_TCSActive 1 "ESC_222_TCSActive_Active" 0 "ESC_222_TCSActive_UnActive" ;
+VAL_ 546 ESC_222_ABS_Fault 1 " ESC_222_ABS_Fault_Failure" 0 "ESC_222_ABS_Fault_Normal" ;
+VAL_ 546 ESC_222_EBDFault 1 "ESC_222_EBDFault_Failure" 0 "ESC_222_EBDFault_Normal" ;
+VAL_ 546 ESC_222_ABSActive 1 "ESC_222_ABSActive_Active" 0 "ESC_222_ABSActive_UnActive" ;
+VAL_ 546 ESC_222_EBDActive 1 " ESC_222_EBDActive_Active" 0 "ESC_222_EBDActive_UnActive" ;
+VAL_ 546 ESC_222_YawRateStatus 1 "ESC_222_YawRateStatus_Valid" 0 "ESC_222_YawRateStatus_Invalid" ;
+VAL_ 546 ESC_222_YawRateOffset 4095 "ESC_222_YawRateOffset_Invalid" ;
+VAL_ 546 ESC_222_YawRate 4095 "ESC_222_YawRate_Invalid" ;
+VAL_ 578 VCU_242_AccelerationPedalError 1 "AccelerationPedalError_Yes" 0 "AccelerationPedalError_No" ;
+VAL_ 578 VCU_242_TorqueRequestOverride 1 "VCU_242_TorqueRequestOverride_Yes" 0 "VCU_242_TorqueRequestOverride_No" ;
+VAL_ 287 EPS_11F_BalanceStatus 1 "EPS_11F_BalanceStatus_Yes" 0 "EPS_11F_BalanceStatus_No" ;
+VAL_ 287 EPS_11F_CalibrationStatus 1 "EPS_11F_CalibrationStatus_Yes" 0 "EPS_11F_CalibrationStatus_No" ;
+VAL_ 287 EPS_11F_FailureStatus 1 "EPS_11F_FailureStatus_Valid" 0 "EPS_11F_FailureStatus_Invalid" ;
+VAL_ 291 ESC_123_HDCCtrlStatus 3 "ESC_123_HDCCtrlStatus_NoHDC" 2 "ESC_123_HDCCtrlStatus_OnWithBraking" 1 "ESC_123_HDCCtrlStatus_OnNoBraking" 0 "ESC_123_HDCCtrlStatus_Off" ;
+VAL_ 291 ESC_123_VDCFault 1 "ESC_123_VDCFault_Failure" 0 "ESC_123_VDCFault_Normal" ;
+VAL_ 291 ESC_123_TCSFault 1 "ESC_123_TCSFault_Failure" 0 "ESC_123_TCSFault_Normal" ;
+VAL_ 291 ESC_123_ESPActive 1 " ESC_123_ESPActive_Active" 0 "ESC_123_ESPActive_UnActive" ;
+VAL_ 291 ESC_123_ESPOff 1 "ESC_123_ESPOff_Off" 0 "ESC_123_ESPOff_On" ;
+VAL_ 291 ESC_123_BrakePedalStatus 3 "ESC_123_BrakePedalStatus_Error" 2 "ESC_123_BrakePedalStatus_Reserve3 " 1 "ESC_123_BrakePedalStatus_Pressed " 0 "ESC_123_BrakePedalStatus_UnPressed" ;
+VAL_ 496 ESC_1F0_WheelSpeedRR 4095 "ESC_1F0_WheelSpeedRR_Invalid" ;
+VAL_ 496 ESC_1F0_WheelSpeedRL 4095 "ESC_1F0_WheelSpeedRL_Invalid" ;
+VAL_ 496 ESC_1F0_WheelSpeedFR 4095 "ESC_1F0_WheelSpeedFR_Invalid" ;
+VAL_ 496 ESC_1F0_WheelSpeedRLStatus 1 "ESC_1F0_WheelSpeedRLStatus_Invalid" 0 "ESC_1F0_WheelSpeedRLStatus_Valid " ;
+VAL_ 496 ESC_1F0_WheelSpeedRRStatus 1 "ESC_1F0_WheelSpeedRRStatus_Invalid" 0 "ESC_1F0_WheelSpeedRRStatus_Valid  " ;
+VAL_ 496 ESC_1F0_WheelSpeedFLStatus 1 "ESC_1F0_WheelSpeedFLStatus_Invalid" 0 "ESC_1F0_WheelSpeedFLStatus_Valid" ;
+VAL_ 496 ESC_1F0_WheelSpeedFRStatus 1 "ESC_1F0_WheelSpeedFRStatus_Invalid" 0 "ESC_1F0_WheelSpeedFRStatus_Valid" ;
+VAL_ 496 ESC_1F0_WheelSpeedFL 4095 "ESC_1F0_WheelSpeedFL_Invalid" ;
+VAL_ 289 ESC_121_ABAactive 1 "ESC_121_ABAactive_Active" 0 "ESC_121_ABAactive_UnActive" ;
+VAL_ 289 ESC_121_ABAavailable 1 "ESC_121_ABAavailable_Available" 0 "ESC_121_ABAavailable_UnAvailable" ;
+VAL_ 289 ESC_121_PrefillActive 1 "ESC_121_AWBavailable_Active" 0 "ESC_121_AWBavailable_UnActive" ;
+VAL_ 289 ESC_121_PrefillAvailable 1 "ESC_121_PrefillAvailable_Available" 0 "ESC_121_PrefillAvailable_UnAvailable" ;
+VAL_ 289 ESC_121_AEBnotAvailable 1 "ESC_121_AEBnotAvailable_Available" 0 "ESC_121_AEBnotAvailable_UnAvailable" ;
+VAL_ 289 ESC_121_AEBdecActive 1 "ESC_121_AEBdecActive_Active" 0 "ESC_121_AEBdecActive_UnActive" ;
+VAL_ 289 ESC_121_AWBactive 1 "ESC_121_AWBactive_Active" 0 "ESC_121_AWBactive_UnActive" ;
+VAL_ 289 ESC_121_AWBavailable 1 "ESC_121_AWBavailable_Available" 0 "ESC_121_AWBavailable_UnAvailable" ;
+VAL_ 289 ESC_121_VehicleSpeed 4095 "ESC_121_VehicleSpeed_Invalid" ;
+VAL_ 289 ESC_121_VehicleSpeedStatus 1 "ESC_121_VehicleSpeedStatus_Invalid" 0 "ESC_121_VehicleSpeedStatus_Valid" ;
+

@@ -1,0 +1,943 @@
+BYD SC2E AEB 功能需求中文整理
+============================
+
+来源文件：MVS4 FLC App Platform - 20_BYD_PlatformSC2E_AEB.xlsx
+来源工作表：导出
+原始行数：266
+整理说明：
+1. 英文标题和英文说明已翻译为中文。
+2. CAN 信号名、枚举值、需求 ID、数值、单位和 Variant 保持原样。
+3. 已清除 Excel 导出内容中的颜色、边框、图片和 Wiki 富文本标记。
+4. 原文存在歧义或明显笔误的内容未擅自修正，统一列在第 8 章。
+5. “可调”表示原文中的 tunable。
+
+
+1. 修订历史
+-----------
+
+需求 ID：1940459
+版本：01
+原表未填写日期、变更说明和负责人。
+
+
+2. 文档介绍
+-----------
+
+章节 ID：1940462
+
+2.1 文档范围
+
+需求 ID：1940464
+本文档为 Veoneer 编制的“功能实现”文档，用于描述需求的功能分解。
+
+2.2 目标读者
+
+需求 ID：1940467
+- 功能系统工程师
+- 功能模型设计人员
+- HIL 测试人员
+- PA 测试人员
+
+2.3 参考文档
+
+需求 ID：1940476
+- BYD_SC2E项目MPC功能需求文档_AEB功能需求_20201103
+- ADAS_ACCPEBS系统人机交互界面2020.08.05.BYDComment
+- SC2E-ADAS 系统HMI显示
+- BYD_SC2E_CAN_Matrix
+
+
+3. 功能说明
+-----------
+
+章节 ID：1940478
+
+3.1 功能概述
+
+需求 ID：1940480
+自动紧急制动系统（AEB）的目标是在危急驾驶情况下避免碰撞或减轻碰撞后果。
+系统通过监测车辆前方环境，在驾驶员制动过晚、制动力不足或没有反应等情况下
+提供辅助。AEB 功能由碰撞预警（CW）和自动紧急制动（AEB）两部分组成。
+
+3.2 缩写
+
+需求 ID：1940481
+
+- CW：碰撞预警（Collision Warning）
+- BP：制动预填充（Brake Prefill）
+- AWB：制动脉冲（Brake Pulse）
+- DBS：动态制动辅助（Dynamic Brake Support）
+- AEB-P：部分制动/预制动（Pre Brake）
+- AEB-M：全力制动（Full Brake）
+- ODD：运行设计域（Operational Design Domain）
+
+
+4. SC2E 专用功能需求
+-------------------
+
+章节 ID：1940484
+
+4.1 PCW/CW 碰撞预警
+
+章节 ID：1940485
+
+4.1.1 安全距离预警（Latent Warning）
+
+需求 ID：1940486
+满足触发条件时，CW 系统向 IPK 发送“请保持安全距离”提示，并伴随提示音；
+同时向整车 CAN 发送：
+MPC_32D_PCWLatentWarning == 0x1（Warning）。
+
+4.1.1.1 激活条件
+
+章节 ID：1940495
+
+以下条件需同时满足：
+
+[ID 1940496｜已批准｜QM｜HIL Test｜BYD-SC2E]
+- 自车车速范围：60～150 km/h。
+
+[ID 1940499｜已批准｜HIL Test｜BYD-SC2E]
+- ACC 未激活：MPC_32E_ACCMode 为以下任一状态：
+  0x0（Off Mode）、0x1（Passive Mode）、0x2（Stand-by Mode）或
+  0x7（Failure Mode）。
+
+[ID 1940513｜设计团队评审中｜QM｜HIL Test｜BYD-SC2E]
+- 与前车相对速度绝对值小于 2 m/s。
+- 原文补充：相对速度大于 3 m/s 时功能退出。
+
+[ID 1940515｜已批准｜HIL Test｜BYD-SC2E]
+- 车头时距小于 0.9 s。
+- 车头时距定义：相对距离 / 自车车速。
+
+[ID 1940519｜已批准｜HIL Test｜BYD-SC2E]
+- 上述“相对速度”和“车头时距”条件持续满足 5 s（可调）。
+
+4.1.1.2 抑制条件
+
+章节 ID：1940520
+
+满足以下任一条件时，安全距离预警应被抑制：
+
+[ID 1940534｜已批准｜HIL Test｜BYD-SC2E]
+- 通过 HMI 关闭 FCW：MMI_385_PCWSwitch == 0x1（Switch Off）。
+
+[ID 1940536｜已批准｜HIL Test｜BYD-SC2E]
+- ACC 已激活：MPC_32E_ACCMode == 0x3（Active-Control）或
+  0x5（Override）。
+
+4.1.1.3 终止条件
+
+章节 ID：1940538
+
+满足以下任一条件时，安全距离预警应终止：
+
+[ID 1940540｜已批准｜HIL Test｜BYD-SC2E]
+- 自车车速小于 55 km/h。
+
+[ID 1940542｜信息]
+- 通过 HMI 关闭 FCW：MMI_385_PCWSwitch == 0x1（Switch Off）。
+
+
+4.1.2 预报警（Pre Warning）
+
+需求 ID：1940544
+满足触发条件时，CW 系统向 IPK 发送“请制动”提示，并伴随报警音；同时向整车
+CAN 发送 MPC_32D_PCWPreWarning == 0x1（Warning）。当自车车速高于
+40 km/h 时，行人/骑行者预报警 TTC 应大于 1.7 s。
+
+4.1.2.1 激活条件
+
+章节 ID：1940548
+
+[ID 1940550｜弃用｜QM｜HIL Test｜BYD-SC2E]
+车辆目标：
+- 接近运动目标时，自车车速范围为 30～150 km/h。
+- 接近静止目标时，自车车速范围为 30～85 km/h。
+
+[ID 1940551｜弃用｜非功能需求｜QM｜HIL Test｜BYD-SC2E]
+行人/骑行者目标：
+- 自车车速范围为 30～85 km/h。
+- 行人/骑行者与自车纵向距离为 5～40 m。
+
+[ID 1940554｜已批准｜Vehicle Test｜BYD-SC2E]
+- 当自车车速高于 40 km/h 时，行人/骑行者预报警 TTC 应大于 1.7 s。
+
+4.1.2.2 抑制条件
+
+章节 ID：1940562
+
+满足以下任一条件时，预报警应被抑制：
+
+[ID 1940564｜已批准｜HIL Test｜BYD-SC2E]
+- 通过 HMI 关闭 FCW：MMI_385_PCWSwitch == 0x1（Switch Off）。
+
+[ID 1940567｜已批准｜HIL Test｜BYD-SC2E]
+- 油门开度大于 85%：VCU_342_ThrottleDepth > 85%。
+
+[ID 31839764｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+- 制动踏板踩下：ESC_123_BrakePedalStatus == 0x1（Pressed），且驾驶员请求
+  减速度小于 -0.5 m/s²。
+- 原文建议将制动踏板行程设置为 6 mm。
+
+[ID 1940570｜已批准｜HIL Test｜BYD-SC2E]
+- 动力系统故障：VCU_240_PowerUnitState == 0x1（EV 功能受限）或
+  0x2（动力系统状态故障）。
+
+4.1.2.3 终止条件
+
+需求 ID：1940572
+预报警持续时间超过 400 ms 时应终止。
+
+[ID 1940574｜信息]
+- 通过 HMI 关闭 FCW：MMI_385_PCWSwitch == 0x1（Switch Off）。
+
+[ID 1940600｜信息]
+- 油门开度大于 85%：VCU_342_ThrottleDepth > 85%。
+
+[ID 1940602｜已批准｜HIL Test｜BYD-SC2E]
+- 激活时间超过最大值 0.4 s。
+
+
+4.1.3 紧急预警/制动脉冲（Acute Warning / AWB）
+
+需求 ID：1940605
+满足触发条件时，制动脉冲应在 CW 激活后同时激活。此时可能听到 ESC 建压声，
+车辆产生轻微减速。CW 系统向整车 CAN 发送：
+- MPC_32F_AWBRequest == 0x1（Demand）
+- 对应的 MPC_32F_AWBLevel
+
+4.1.3.1 激活条件
+
+章节 ID：1940606
+
+[ID 1940607｜已批准｜QM｜HIL Test｜BYD-SC2E]
+- 自车车速范围：30～150 km/h。
+
+[ID 1940608｜已批准｜HIL Test｜BYD-SC2E]
+- 与前方目标的纵向距离小于 50 m（可调）。
+
+[ID 1940611｜已批准｜HIL Test｜BYD-SC2E]
+- 与前方目标的横向距离小于 4 m（可调）。
+
+[ID 1940613｜已批准｜HIL Test｜BYD-SC2E]
+- TTC 小于 2.5 s（可调）。
+
+[ID 1940638｜已批准｜HIL Test｜BYD-SC2E]
+- 目标车辆车速高于 15 km/h（可调）。
+
+[ID 1940639｜已批准｜HIL Test｜BYD-SC2E]
+- 紧急预警仅能由轿车或卡车目标触发。
+
+4.1.3.2 抑制条件
+
+章节 ID：1940643
+
+[ID 1940648｜已批准｜HIL Test｜BYD-SC2E]
+- 通过 HMI 关闭 PCW：MMI_385_PCWEnable == 0x1（Switch Off）。
+
+[ID 1940650｜已批准｜HIL Test｜BYD-SC2E]
+- 油门开度大于 85%：VCU_342_ThrottleDepth > 85%。
+
+[ID 1940652｜信息]
+- AWB 不可用：ESC_121_AWBavailable == 0x0（Not Available）。
+
+[ID 1940656｜已批准｜HIL Test｜BYD-SC2E]
+- 动力系统故障：VCU_240_PowerUnitState == 0x1（EV 功能受限）或
+  0x2（动力系统状态故障）。
+
+4.1.3.3 终止条件
+
+需求 ID：1940658
+原文规定：激活时间超过 100 ms 时，紧急预警应终止。
+
+[ID 1940661｜信息]
+- 油门开度大于 85%。
+
+[ID 1940663｜信息]
+- 通过 HMI 关闭 PCW。
+
+
+4.1.4 制动预填充（Brake Prefill）
+
+需求 ID：1940665
+任一类型 CW 满足触发条件时，制动预填充应在 CW 激活后同时激活。一定时间内
+可能听到 ESC 建压声。CW 系统向整车 CAN 发送：
+MPC_32F_Prefill == 0x1（Demand）。
+
+4.1.4.1 激活条件
+
+需求 ID：1940667
+制动预填充应在预报警结束后 100 ms 激活。
+
+[ID 1940668｜弃用｜QM｜HIL Test｜BYD-SC2E]
+车辆目标：
+- 接近运动目标时，自车车速范围为 30～150 km/h。
+- 接近静止目标时，自车车速范围为 30～85 km/h。
+
+[ID 1940669｜弃用｜QM｜HIL Test｜BYD-SC2E]
+行人/骑行者目标：
+- 自车车速范围为 30～85 km/h。
+- 与自车纵向距离为 5～40 m。
+
+4.1.4.2 抑制条件
+
+章节 ID：1940674
+
+[ID 1940675｜已批准｜HIL Test｜BYD-SC2E]
+- 通过 HMI 关闭 AEB：MMI_385_AEBEnable == 0x1（Switch Off）。
+
+[ID 1940677｜已批准｜HIL Test｜BYD-SC2E]
+- TCS 激活：ESC_222_TCSActive == 0x1（Active）。
+
+[ID 1940678｜已批准｜HIL Test｜BYD-SC2E]
+- VDC 激活：ESC_222_VDCActive == 0x1（Active）。
+
+[ID 1940679｜已批准｜HIL Test｜BYD-SC2E]
+- 动力系统故障：VCU_240_PowerUnitState == 0x1 或 0x2。
+
+4.1.4.3 终止条件
+
+需求 ID：1940681
+制动预填充激活时间超过 100 ms 时应终止。
+
+[ID 1940683｜信息] 通过 HMI 关闭 AEB。
+[ID 1940684｜信息] TCS 激活。
+[ID 1940687｜信息] VDC 激活。
+
+
+4.1.5 液压制动辅助（HBA/ABA）
+
+需求 ID：1940691
+制动预填充激活后，MPC 应同时向 ESC 发送 HBA 请求及对应等级：
+- MPC_32F_ABARequest == 0x1（Demand）
+- MPC_32F_ABALevel
+
+4.1.5.1 激活条件
+
+章节 ID：1940694
+
+[ID 1940697｜信息]
+车辆目标：
+- 接近运动目标时，自车车速范围为 4～150 km/h。
+- 接近静止目标时，自车车速范围为 4～85 km/h。
+
+[ID 1940699｜弃用｜QM｜HIL Test｜BYD-SC2E]
+行人/骑行者目标：
+- 自车车速范围为 30～85 km/h。
+- 与自车纵向距离为 5～40 m。
+
+[ID 1940700｜已批准｜HIL Test｜BYD-SC2E]
+- 当 FCW、制动预填充或 ABA 任一功能激活时，MPC 向 ESC 发送
+  MPC_32F_ABALevel == 0x1（Level 1）。
+- FCW 激活：MPC_32D_PCWPreWarning == 0x1。
+- 制动预填充激活：MPC_32F_Prefill == 0x1。
+- ABA 激活：MPC_32F_ABARequest == 0x1。
+- ABA 默认等级为 MPC_32F_ABALevel == 0x0（Level 0）。
+
+4.1.5.2 抑制条件
+
+章节 ID：1940758
+
+[ID 1940759｜已批准｜HIL Test｜BYD-SC2E] 通过 HMI 关闭 AEB。
+[ID 1940760｜已批准｜HIL Test｜BYD-SC2E] TCS 激活。
+[ID 1940761｜已批准｜HIL Test｜BYD-SC2E] VDC 激活。
+[ID 1940763｜已批准｜HIL Test｜BYD-SC2E] 动力系统故障。
+[ID 3639274｜已批准｜HIL Test｜BYD-SC2E]
+- 驾驶员正在转向：SAS_SteeringAngleSpd 超过阈值。
+- 原文两侧条件写成同一信号且未给出阈值，参见第 8 章。
+
+4.1.5.3 终止条件
+
+章节 ID：1940764
+
+[ID 1940767｜信息] 通过 HMI 关闭 AEB。
+[ID 1940768｜信息] TCS 激活。
+[ID 1940770｜信息] VDC 激活。
+
+
+4.1.6 紧急制动辅助（EBA）
+
+需求 ID：1941032
+预报警触发后，如果驾驶员进行了制动，但驾驶员施加的减速度不足以避免碰撞，
+EBA 应放大减速度，以避免碰撞或降低碰撞风险。系统向整车 CAN 发送：
+MPC_32F_EBADecelerationControl == 0x1（Demand）。
+
+4.1.6.1 激活条件
+
+章节 ID：1941033
+
+[ID 1941034｜信息]
+车辆目标：
+- 接近运动目标时，自车车速范围为 4～150 km/h。
+- 接近静止目标时，自车车速范围为 4～85 km/h。
+
+[ID 31839784｜已批准｜QM｜HIL Test｜BYD-SC2E]
+- 制动踏板踩下：ESC_123_BrakePedalStatus == 0x1（Pressed）。
+- IPB_0D5_ImputRodStroke > 10 mm（可调）。
+- 10 mm 是建议值，不是最小激活值。
+
+[ID 1941035｜信息]
+行人/骑行者目标：
+- 自车车速范围为 30～85 km/h。
+- 与自车纵向距离为 5～40 m。
+
+4.1.6.2 抑制条件
+
+章节 ID：1941037
+
+[ID 1941038｜已批准｜HIL Test｜BYD-SC2E] 通过 HMI 关闭 AEB。
+[ID 1941039｜已批准｜HIL Test｜BYD-SC2E] 动力系统故障。
+
+4.1.6.3 终止条件
+
+章节 ID：1941040
+
+[ID 1941043｜信息] 通过 HMI 关闭 AEB。
+[ID 1941044｜已批准｜HIL Test｜BYD-SC2E]
+- 制动踏板释放：ESC_123_BrakePedalStatus == 0x0（Not Pressed）。
+
+
+4.2 自动紧急制动（AEB）
+
+需求 ID：1941046
+当碰撞危险非常紧迫，而驾驶员没有通过制动或转向规避碰撞时，AEB 应尽快激活，
+并向 ESP 发送减速度请求，以避免碰撞或减轻碰撞后果。系统应向整车 CAN 发送：
+- MPC_32F_AEBDecCtrlRequest == 0x1（Demand）
+- MPC_32F_AEBaxTarAEB（目标减速度）
+
+4.2.0 制动力模式
+
+需求 ID：1947642
+AEB 提供两种制动力模式：
+
+1）部分制动
+- 通过自动施加部分制动，增加驾驶员的有效反应时间。
+- 采用舒适减速度并限制持续时间。
+- 最大减速度为 -3 m/s²。
+
+2）全力制动
+- 目标是避免事故；若无法避免，则降低碰撞速度。
+- 当风险突然升级且部分制动已无法化解时，激活全力制动。
+- 原文写为“部分制动最大减速度 -12 m/s²（可调）”，结合上下文应为全力制动，
+  但此处保留为原文疑点。
+
+4.2.1 激活条件
+
+章节 ID：1947704
+
+[ID 1947705｜信息]
+车辆目标：
+- 接近运动目标时，自车车速范围为 4～150 km/h。
+- 接近静止目标时，自车车速范围为 4～85 km/h。
+
+[ID 1947706｜信息]
+行人/骑行者目标：
+- 自车车速范围为 30～85 km/h。
+- 与自车纵向距离为 5～40 m。
+
+4.2.2 抑制条件
+
+章节 ID：1947708
+
+[ID 1947709｜弃用｜BYD-SC2E]
+- 车辆加速度大于下列阈值时抑制 AEB：
+  自车速度 < 20 km/h：0.3 m/s²
+  自车速度 20～60 km/h：0.4 m/s²
+  自车速度 60～150 km/h：0.3 m/s²
+
+[ID 1947710｜已批准｜HIL Test｜BYD-SC2E]
+- 驾驶员制动，制动踏板踩下，且自车减速度小于 -2.5 m/s²（可调）：
+  ESC_123_BrakePedalStatus == 0x1（Pressed），且
+  ESC_223_AX - ESC_223_AXOffset < -2.5 m/s²。
+- 同时原文给出：IPB_0D5_ImputRodStroke > 15 mm。
+
+[ID 1947711｜已批准｜HIL Test｜BYD-SC2E]
+- 通过 HMI 关闭 AEB：MMI_385_AEBEnable == 0x1（Switch Off）。
+
+[ID 1947712｜已批准｜HIL Test｜BYD-SC2E]
+- 动力系统故障：VCU_240_PowerUnitState == 0x1 或 0x2。
+
+[ID 31839987｜Init｜QM｜HIL Test｜BYD-SC2E]
+- 驾驶员正在转向：
+  当车速 < 22.22 m/s 时，SAS_SteeringAngleSpd > 1 rad；
+  当 22.22 m/s < 车速 < 41.66 m/s 时，SAS_SteeringAngleSpd > 0.35 rad。
+- 本条状态为 Init，尚不是已批准需求。
+
+[ID 1947715｜已批准｜HIL Test｜BYD-SC2E]
+- TCS 激活：ESC_222_TCSActive == 0x1（Active）。
+
+[ID 1947716｜已批准｜HIL Test｜BYD-SC2E]
+- VDC 激活：ESC_222_VDCActive == 0x1（Active）。
+
+[ID 1947718｜已批准｜HIL Test｜BYD-SC2E]
+- 驾驶员安全带未系：LBCM_294_DriverSeatBeltStatus == 0x1（Untied）。
+
+[ID 31839791｜已批准｜QM｜HIL Test｜BYD-SC2E]
+- 仅适用于行人/骑行者：制动踏板踩下且自车车速低于 15 km/h（可调），
+  同时驾驶员请求减速度小于 -0.5 m/s²。
+- 信号条件：ESC_123_BrakePedalStatus == 0x1，且
+  ESC_121_VehicleSpeed < 15 km/h。
+- 原文建议将制动踏板行程设置为 6 mm。
+
+[ID 21538250｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+- 仅适用于 SC2E-M：LBCM_490_DragModeState == 0x01（ENTRY）时，
+  抑制 AEB，并设置 MPC_32D_AEBState = 0x0（OFF）。
+- 进入拖车模式前，应记忆最后一次 AEB 状态。
+- LBCM_490_DragModeState == 0x02（QUIT）时，AEB 应恢复进入拖车模式前
+  的状态。
+- 拖车模式处于 ENTRY 时，应忽略驾驶员通过 HMI 对 AEB 开关的操作。
+- 示例：进入前为 ON，退出后保持 ON；进入前为 OFF，退出后保持 OFF。
+
+4.2.3 终止条件
+
+章节 ID：1947721
+
+满足以下任一条件时，AEB 应终止：
+
+[ID 1947722｜信息] 油门开度大于 85%。
+[ID 1947724｜信息] 通过 HMI 关闭 AEB。
+[ID 1947725｜信息] 已实现的降速量超过 60 km/h。
+[ID 1947727｜信息] TCS 激活。
+[ID 1947728｜信息] VDC 激活。
+[ID 1947729｜信息] 车辆完全刹停：ESC_220_VehicleStandstill == 0x1。
+
+
+4.3 收发信号
+------------
+
+需求 ID：1947730
+详细定义参考 BYD_SC2E_CAN_Matrix.xlsx。
+
+4.3.1 主要发送信号（MPC → 整车/ESC）
+
+表 ID：1947732
+
+- MPC_32D_PCWPreWarning：预报警信号；20 ms；0x0 无报警，0x1 报警。
+- MPC_32D_PCWLatentWarning：安全距离预警；20 ms；0x0 无报警，0x1 报警。
+- MPC_32D_PCW_state / MPC_32D_PCWState：PCW 状态；0x0 OFF，0x1 ON。
+- MPC_32D_AEBState：AEB 状态；0x0 OFF，0x1 ON。
+- MPC_32D_CCR_FCWerror：车辆目标 FCW 故障状态。
+- MPC_32D_CCR_AEBerror：车辆目标 AEB 故障状态；0x0 不显示，
+  0x1“请检查 AEB 系统”。
+- MPC_32D_VRU_FCWerror：弱势交通参与者 FCW/AEB 故障状态。
+- MPC_32F_AWBRequest：AWB 请求。
+- MPC_32F_AWBLevel：AWB 等级。
+- MPC_32F_Prefill：制动预填充请求。
+- MPC_32F_ABARequest：ABA/HBA 请求。
+- MPC_32F_ABALevel：ABA/HBA 等级。
+- MPC_32F_EBADecelerationControl：EBA 减速度控制标识。
+- MPC_32F_AEBDecCtrlRequest：AEB 减速度控制请求。
+- MPC_32F_AEBaxTarAEB：AEB 目标减速度。
+- MPC_32F_RequestESCHoldVehicle：ESC 保持车辆静止请求。
+- MPC_432_EquipmentAEB：车辆是否配备 AEB。
+- MPC_432_EquipmentFCW：车辆是否配备 FCW。
+- MPC_432_Func_Dis_Confm_Button：功能禁用确认按钮区域配置。
+
+4.3.2 主要接收信号（整车/ESC → MPC）
+
+表 ID：1947733
+
+- ESC_121_VehicleSpeed：当前车速；20 ms；
+  PH = INT × 0.06875 km/h；有效范围 0～281.4625 km/h；
+  原始值 0x000～0xFFE，0xFFF 无效。
+- ESC_121_VehicleSpeedStatus：车速质量/故障状态；0x0 有效，0x1 无效。
+- ESC_121_AWBavailable：AWB 是否可用；0x0 不可用，0x1 可用。
+- ESC_121_AWBactive：AWB 是否激活；0x0 未激活，0x1 激活。
+- ESC_121_PrefillAvailable：制动预填充是否可用。
+- ESC_121_PrefillActive：制动预填充是否激活。
+- ESC_121_ABAavailable：ABA/HBA 是否可用。
+- ESC_121_ABAactive：ABA/HBA 是否激活。
+- ESC_121_AEBnotAvailable：AEB 可用性，命名和值定义存在冲突，参见第 8 章。
+- ESC_121_AEBdecActive：AEB 减速是否激活；0x0 未激活，0x1 激活。
+- ESC_220_VehicleStandstill：车辆是否静止；0x1 表示静止。
+- ESC_123_BrakePedalStatus：制动踏板状态。
+- ESC_223_AX：车辆纵向加速度。
+- ESC_223_AXOffset：纵向加速度偏置。
+- ESC_222_TCSActive：TCS 激活状态。
+- ESC_222_VDCActive：VDC 激活状态。
+- VCU_342_ThrottleDepth：油门开度。
+- VCU_240_PowerUnitState：动力系统状态。
+- LBCM_294_DriverSeatBeltStatus：驾驶员安全带状态。
+- LBCM_490_DragModeState：拖车模式状态。
+- MMI_385_AEBEnable / MMI_385_AEBSwitch：AEB HMI 开关。
+- MMI_385_PCWSwitch / MMI_385_PCWEnable：PCW/FCW HMI 开关。
+- MPC_32E_ACCMode：ACC 工作模式。
+
+
+4.4 HMI
+-------
+
+章节 ID：1953165
+
+4.4.1 HMI 自学习策略
+
+章节 ID：1953166
+
+[ID 1953167｜信息]
+- 点火进入 ON 模式时，要求 MPC 在 ON 模式开始后的 3 s 内发送
+  0x432 报文（MPC_432）。原文写为“ON 模式前 3 秒内”，语义需确认。
+
+[ID 1953169｜信息]
+- 每次点火进入 ON 模式时，HMI 执行自学习。
+- MPC_432_EquipmentAEB == 0x1（YES）时，系统认为车辆配备 AEB。
+- MPC_432_EquipmentFCW == 0x1（YES）时，系统认为车辆配备 FCW。
+
+[ID 1953170｜信息]
+- PEBS 已完成自学习后，如果 IPK 连续至少 5 s 未收到 0x316 报文
+  （MPC_316），则认为系统离线。
+
+[ID 1953172｜信息]
+- PEBS 已完成自学习后，如果 MMI 连续至少 5 s 未收到 MPC_316，或点火处于
+  ACC 模式，则 PEBS 系统设置项置灰。
+
+4.4.2 PCW/FCW HMI
+
+需求 ID：1953173
+前碰撞预警系统用于提醒驾驶员本车正在接近前车或障碍物，应谨慎驾驶。
+- MMI_385_PCWSwitch == 0x2（Switch On）时，FCW 可以激活。
+- 否则 FCW 不得激活。
+- MMI_3E3_ResetSwitch == 0x1（On）时，FCW 自动恢复为开启状态。
+
+4.4.2.1 IPK 显示
+
+需求 ID：1953174
+- 安全距离预警触发：MPC_32D_PCWLatentWarning == 0x1；无语音要求。
+- 预报警触发：MPC_32D_PCWPreWarning == 0x1；语音/提示音每秒 2 次。
+- 紧急预警触发：MPC_32D_AcuteWarning == 0x1；无语音要求。
+- FCW 故障提示：MPC_32D_CCR_FCWerror == 0x1 且
+  MPC_32D_PCWState == 0x1，显示“请检查 FCW 系统”。
+- VRU 故障提示：MPC_32D_VRU_FCWerror == 0x1，且 AEB 或 PCW 为 ON，
+  显示“请检查 VRU 系统”。
+- 前雷达通信故障：连续至少 5 s 未收到 MPC_32D 报文，显示
+  “请检查前置毫米波雷达”。
+
+4.4.2.2 MMI 显示
+
+需求 ID：1953175
+- FCW 关闭按钮点亮：MPC_32D_PCW_state == 0x0（OFF）。
+- FCW 开启按钮点亮：原文写为 MPC_32D_PCW_state == 0x0（ON），疑似笔误。
+- 点火 ON 时打开 FCW：MPC_32D_PCWState 从 0x0（OFF）变为 0x1（ON），
+  显示“FCW 功能已开启”。
+- 点火 OFF 时关闭 FCW：MPC_32D_PCWState 从 0x1（ON）变为 0x0（OFF），
+  显示“FCW 功能已关闭”。
+
+4.4.3 AEB HMI
+
+需求 ID：1953177
+AEB 在碰撞危险紧迫时提示或辅助驾驶员制动。
+- MMI_385_AEBSwitch == 0x2（Switch On）时，AEB 可以激活。
+- 否则 AEB 不得激活。
+- MMI_3E3_ResetSwitch == 0x1（On）时，AEB 自动恢复为开启状态。
+
+4.4.3.1 指示灯及提示
+
+需求 ID：1953178
+- AEB 激活：ESC_121_AEBdecActive == 0x1，文本提示“紧急制动中”，
+  声音提示为 2.5 Hz / 80 dB。
+- AEB CCR 故障：MPC_32D_CCR_AEBerror == 0x1 且
+  MPC_32D_AEBState == 0x1，显示“请检查 AEB 系统”。
+- VRU 故障：MPC_32D_VRU_FCWerror == 0x1，且 AEB 或 PCW 为 ON，
+  显示“请检查 VRU 系统”。
+- 前雷达通信故障：连续至少 5 s 未收到 MPC_32D 报文，显示
+  “请检查前置毫米波雷达”。
+
+4.4.3.2 MMI 显示
+
+需求 ID：1953179
+- AEB 关闭按钮点亮：MPC_32D_AEB_state == 0x0（OFF）。
+- AEB 开启按钮点亮：原文写为 MPC_32D_AEB_state == 0x0（ON），疑似笔误。
+- 点火 ON 时打开 AEB：MPC_32D_AEBState 从 0x0（OFF）变为 0x1（ON），
+  显示“AEB 功能已开启”。
+- 点火 OFF 时关闭 AEB：MPC_32D_AEBState 从 0x1（ON）变为 0x0（OFF），
+  显示“AEB 功能已关闭”。
+
+
+4.5 AEB 对相关系统的要求
+----------------------
+
+章节 ID：3053928
+
+4.5.1 逻辑交互
+
+章节 ID：3053931
+
+4.5.1.1 制动预填充接口与策略
+
+需求 ID：3583275
+- MPC_32D_CCR_FCWerror == 0x0（Not Display）时，ESC 发送
+  ESC_121_PrefillAvailable == 0x1（Available），预填充可正常触发。
+- 制动预填充激活时，MPC 发送 MPC_32F_Prefill == 0x1（Demand），
+  ESC 响应并发送 ESC_121_PrefillActive == 0x1（Active）。
+- 预填充策略由 GRI 提供；是否采用该策略，根据实车验证阶段的性能决定。
+- 建压完成后持续保压，直到 AEB 触发或保压达到 3 s。
+
+4.5.1.2 HBA 接口与策略
+
+需求 ID：3053936
+- MPC_32D_CCR_FCWerror == 0x0 时，ESC 发送
+  ESC_121_ABAavailable == 0x1（Available），功能可正常触发。
+- HBA 激活时，MPC 发送 MPC_32F_ABARequest == 0x1（Request）和对应的
+  MPC_32F_ABALevel；ESC 响应并发送 ESC_121_ABAactive == 0x1（Active）。
+- ABA 等级与主缸压力变化率参考原文表 4-2。
+- 存在 AEB 碰撞预警或 AEB 减速度请求时，MPC_32F_ABALevel = Level 1；
+  否则为 Level 0。
+- Level 2、Level 3 不使用；IPB 根据 Level 1 调整 HBA 触发阈值。
+
+4.5.1.3 AWB 接口与策略
+
+需求 ID：3053939
+- MPC_32D_CCR_FCWerror == 0x0 时，ESC 发送
+  ESC_121_AWBavailable == 0x1（Available），功能可正常触发。
+- AWB 激活时，MPC 发送 MPC_32F_AWBRequest == 0x1（Request）及对应的
+  MPC_32F_AWBLevel；ESC 响应并发送 ESC_121_AWBactive == 0x1（Active）。
+- AWB 等级与车速的对应关系参考原文表 4-3。
+- Level 1：脉冲制动持续 0.24 s。
+- 自车速度下降量应小于 1.4 m/s（5 km/h）。
+- FCS 根据车速发送不同 AWBLevel，IPB 根据 AWBLevel 执行动作。
+
+4.5.1.4 EBA 接口与策略
+
+需求 ID：3053941
+- MPC_32D_CCR_AEBerror == 0x0（Not Display）时，原文规定 ESC 发送
+  ESC_121_AEBnotAvailable == 0x1（Available），功能可正常触发。
+- EBA 激活时，MPC 发送：
+  MPC_32F_EBADecelerationControl == 0x1（Demand）；
+  MPC_32F_AEBDecCtrlRequest == 0x1（Demand）；
+  MPC_32F_AEBaxTarAEB（目标减速度）。
+- 原文随后写“ESC 响应并发送 MPC_32F_AEBaxTarAEB == 0x1（Active）”，
+  该反馈信号明显可疑，参见第 8 章。
+- 自车减速至低于 1 m/s 时，MPC 发送
+  MPC_32F_RequestESCHoldVehicle == 0x0（Hold），请求 ESC 保持车辆静止。
+- EBA 与 AEB 使用相同接口。FCS 向 IPB 发送目标减速度和减速度请求；
+  IPB 反馈 IPB_121_AEBdecActive。
+- IPB 应根据制动踏板是否踩下及踏板位移是否大于阈值 x，正确区分 EBA 和 AEB。
+
+4.5.1.5 AEB 接口与策略
+
+需求 ID：3053942
+- MPC_32D_CCR_AEBerror == 0x0 时，原文规定 ESC 发送
+  ESC_121_AEBnotAvailable == 0x1（Available），功能可正常触发。
+- AEB 激活时，原文要求 MPC 发送 MRR_AEBDecelCtrlReq == 0x1（Request）及
+  MRR_AEBTargetDecel；ESC 响应并发送 ESC_121_AEBdecActive == 0x1。
+- 自车减速至低于 1 m/s 时，MPC 发送
+  MPC_32F_RequestESCHoldVehicle == 0x0（Hold）。
+- AEB 将车辆刹停后，应保持车辆静止。
+
+4.5.2 功能要求
+
+章节 ID：3053932
+
+4.5.2.1 刹停和保压策略
+
+需求 ID：3053943
+- AEB 将车辆制动到 1 m/s 的低速阈值（可调）时，MPC 应持续 3 s（可调）
+  向 ESC 发送 MPC_32F_RequestESCHoldVehicle == 0x0（Hold）。
+- ESC 根据自车状态判断车辆是否静止，并发送
+  ESC_220_VehicleStandstill == 0x1（Standstill）。
+- ESC 应立即调节轮缸压力进行保压，使车辆保持静止 2 s（可调）。
+- 保压过程中若车辆退出静止状态，ESC 应调节轮缸压力并缓慢泄压。
+
+4.5.2.2 AEB 子功能与 ESC 交互策略
+
+需求 ID：3053946
+以下任一可用性信号为 0x0（Not Available）时，相应 AEB 子功能应被抑制或终止，
+且不再向 ESC 发送请求：
+- ESC_121_PrefillAvailable → MPC_32F_Prefill
+- ESC_121_AWBavailable → MPC_32F_AWBRequest
+- ESC_121_ABAavailable → MPC_32F_ABARequest
+- ESC_121_AEBnotAvailable → MPC_32F_AEBDecCtrlRequest
+
+4.5.2.3 EBA/AEB 降速策略
+
+需求 ID：3053947
+- ESC 应区分 EBA 请求和 AEB 请求。
+- EBA 激活且收到 MPC_32F_EBADecelerationControl == 0x1（Demand）时，
+  ESC 应解除降速量限制。
+- AEB 激活且仅收到 MPC_32F_AEBDecCtrlRequest == 0x1（Request）时，
+  ESC 应满足最大降速量 60 km/h 的限制。
+
+4.5.2.4 目标减速度请求中断策略
+
+需求 ID：3053948
+AEB 制动期间，如果 MPC_32F_AEBDecCtrlRequest 暂时中断或发生掉帧，ESC 仍需
+继续执行减速度请求，等效保持 MPC_32F_AEBDecCtrlRequest == 0x1（Demand）。
+
+4.5.3 AEB 制动性能要求
+
+需求 ID：3053934、3562864
+ESC 制动系统应满足 ASIL-D 功能安全等级，并满足：
+- TT + TTL ≤ 600 ms。
+- TT：从摄像头发出制动请求到制动开始响应的时间。
+- TTL：从制动开始响应到达到车轮抱死压力的时间。
+- 延迟时间 TT < 150 ms。
+- 实际减速度梯度 > 15 m/s³。
+- 稳态精度 < Max（0.25 m/s²，10%）。
+- 超调量 < Max（0.25 m/s²，20%）。
+
+
+4.6 刹停保压策略测试（新增，仅 HA2）
+-----------------------------------
+
+[ID 25006580｜已批准｜QM｜HIL Test｜BYD-SC2E-M；原表另列 BYD-HA2]
+AEB 激活过程中，当自车车速小于 1 km/h 时，AEB 继续发送以下信号 3 s：
+- MPC_32F_AEBDecCtrlRequest（减速度请求）
+- MPC_32F_AEBaxTarAEB（目标减速度）
+- MPC_32F_RequestESCHoldVehicle（控车/保压请求）
+
+
+4.7 下电记忆
+------------
+
+章节 ID：29995113
+
+4.7.1 MPC_432_Func_Dis_Confm_Button 发送值
+
+[ID 29995127｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+CAN Matrix 的 0x432 报文新增信号 MPC_432_Func_Dis_Confm_Button：
+- 0x0：Invalid（无效）
+- 0x1：Europe（欧洲）
+- 0x2：Other（其他）
+- 0x3：Reserved（保留）
+
+当 variant_config 的 byte4 为 07 或 08 时，
+MPC_432_Func_Dis_Confm_Button 发送 0x2（Other）；否则发送 0x1（Europe）。
+variant_config 定义参考 Tracker 1844708。
+
+4.7.2 开关记忆
+
+[ID 29995842｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+- variant_config 的 byte4 为 07 或 08 时，AEB、FCW 应记忆上次下电时的状态。
+- 首次使用时，开关默认开启。
+
+
+4.8 拖车模式
+------------
+
+[ID 32351640｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+带拖车行驶模式下，禁用 AEB，同时通过报文 0x1FF 向多媒体开关设置项发送置灰状态：
+- 信号：AEB_Gray_Sts
+- 0x0：Invalid（无效）
+- 0x1：Gray（置灰）
+- 0x2～0x3：Reserved（保留）
+
+
+4.9 非洲配置字
+--------------
+
+[ID 37659631｜已批准｜QM｜HIL Test｜BYD-SC2E-M]
+对于非洲配置字 11 56 E9 0E 00 00 00 0B：
+- FCW/AEB 出厂默认开启。
+- 后续上下电时记忆上次开关状态。
+
+
+5. HIL 测试重点
+---------------
+
+5.1 核心闭环链路
+
+优先同步记录以下链路：
+MPC_32F_AEBDecCtrlRequest
+→ MPC_32F_AEBaxTarAEB
+→ ESC_121_AEBdecActive
+→ ESC_223_AX / ESC_223_AXOffset / ESC_121_VehicleSpeed
+→ ESC_220_VehicleStandstill
+→ MPC_32F_RequestESCHoldVehicle
+
+5.2 必测阈值
+
+- 车速：4、15、30、40、55、60、85、150 km/h 边界。
+- TTC：1.7 s、2.5 s 边界。
+- 油门开度：85% 边界。
+- 驾驶员减速度：-0.5 m/s²、-2.5 m/s² 边界。
+- 制动踏板行程：6 mm、10 mm、15 mm。
+- 部分制动目标：最大 -3 m/s²。
+- 全力制动目标：最大 -12 m/s²（可调）。
+- 保压触发速度：1 m/s 与 1 km/h 两种原文定义均需覆盖并确认。
+
+5.3 必测时序
+
+- 预报警最长持续时间：400 ms。
+- 制动预填充：预报警结束后 100 ms 激活。
+- AWB Level 1 脉冲：240 ms。
+- 另一处紧急预警终止时间：100 ms。
+- MPC 保压请求：持续 3 s。
+- ESC 静止保压：持续 2 s。
+- 报文离线判定：连续至少 5 s 未收到 MPC_316/MPC_32D。
+- 制动响应：TT < 150 ms，TT + TTL ≤ 600 ms。
+
+
+6. 需求状态提示
+---------------
+
+- “已批准”：可作为正式测试依据。
+- “设计团队评审中”：ID 1940513，不应直接作为最终验收依据。
+- “Init”：ID 31839987，转向抑制需求尚未批准。
+- “弃用”：ID 1940550、1940551、1940668、1940669、1940699、
+  1947709，不应纳入正式验收，除非项目另行确认。
+- “信息/不适用”：用于理解设计和接口，不等同于已批准功能需求。
+
+
+7. 术语和值翻译
+---------------
+
+- ON / Active / Demand / Request：开启 / 激活 / 请求 / 请求
+- OFF / Not Active：关闭 / 未激活
+- Available / Not Available：可用 / 不可用
+- Pressed / Not Pressed：踩下 / 未踩下
+- Standstill：静止
+- Hold：保持车辆静止/保压
+- Invalid：无效
+- Reserved：保留
+- Switch On / Switch Off：开关开启 / 开关关闭
+- Not Display：不显示
+
+
+8. 原文歧义与待确认项
+-------------------
+
+1. ESC_121_AEBnotAvailable 的信号名表示“AEB 不可用”，但多处原文写
+   0x1 = Available；信号名和枚举语义冲突。
+
+2. ID 3053941 写 ESC 通过 MPC_32F_AEBaxTarAEB == 0x1（Active）反馈
+   EBA 激活。MPC_32F_AEBaxTarAEB 实际看起来是 MPC 发送的目标减速度，
+   预期反馈可能是 ESC_121_AEBdecActive 或 IPB_121_AEBdecActive。
+
+3. ID 3053942 使用 MRR_AEBDecelCtrlReq / MRR_AEBTargetDecel，其他章节和
+   SC2E 信号使用 MPC_32F_AEBDecCtrlRequest / MPC_32F_AEBaxTarAEB。
+
+4. MPC_32F_RequestESCHoldVehicle 使用 0x0 = Hold，为反逻辑定义，测试工具中
+   不应按常规布尔含义解释。
+
+5. 保压触发阈值存在两种定义：1 m/s 与 1 km/h，两者相差 3.6 倍。
+
+6. AWB 持续时间存在 100 ms 和 240 ms 两种描述。100 ms 位于紧急预警终止条件，
+   240 ms 位于 AWB Level 1 策略，需确认是否指不同层级的时序。
+
+7. HMI 开关信号混用 MMI_385_AEBEnable / MMI_385_AEBSwitch，以及
+   MMI_385_PCWSwitch / MMI_385_PCWEnable，需与最终 CAN Matrix 对齐。
+
+8. ID 1953175、1953179 的“开启按钮点亮”条件写成 State == 0x0（ON），
+   但其他位置定义 0x0 = OFF、0x1 = ON，疑似笔误。
+
+9. ID 1947642 在“全力制动”段落中写“部分制动最大减速度 -12 m/s²”，
+   结合上下文应为全力制动最大减速度。
+
+10. ID 3639274 的转向抑制条件重复使用 SAS_SteeringAngleSpd > threshold，
+    没有给出可执行阈值。
+
+11. ID 31839987 将 SAS_SteeringAngleSpd 与 rad 单位组合使用；信号名表示角速度，
+    rad 则是角度单位，应确认是方向盘角度还是方向盘角速度。
+
+12. ID 1953167 的英文为“within 3 seconds before the ON mode”，可能意指进入
+    ON 后 3 s 内发送 MPC_432，需要项目方确认准确时序。
+
+13. ID 1940554 要求车速高于 40 km/h 时，行人/骑行者预报警 TTC“大于 1.7 s”。
+    这是报警触发时刻要求，不应误写成常见的“TTC 小于阈值才触发”。
+
+14. 原文部分车速范围写成 30150、3085、4150、485、540，本文结合上下文整理为
+    30～150、30～85、4～150、4～85、5～40；正式测试前应与源需求负责人确认。
+
+
+文档结束
+========

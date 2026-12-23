@@ -1,0 +1,49 @@
+# MATLAB / Simulink caches and generated code.
+slprj/
+*.slxc
+*_rtw/
+*_ert_shrlib_rtw/
+*.mexw64
+*.mexa64
+*.mexmaci64
+*.mexmaca64
+
+# Simulation outputs and reproducible analysis results, not input datasets.
+/SimOutput/
+/results/
+
+# CarMaker visualization cache and per-user selection history.
+/Movie/.road_cache/
+/Data/Traffic/Driver/SavedSelections
+/Data/Traffic/Template/SavedSelections
+
+# Generated application metadata and native build outputs.
+/src/app_tmp.c
+/src_cm4sl/app_tmp.c
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.tlog/
+.vs/
+*.suo
+*.vcxproj.user
+
+# Temporary files, autosaves, backups, and runtime logs.
+.tmp_*
+*.asv
+*.autosave
+*.autobackup
+*.slx.autosave
+*.slx.bak
+*.mdl.bak
+*.bak
+*.log
+*~

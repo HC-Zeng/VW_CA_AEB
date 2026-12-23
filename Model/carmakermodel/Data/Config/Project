@@ -1,0 +1,7 @@
+#INFOFILE1.1 (UTF-8) - Do not remove this line!
+FileIdent = CarMaker-Project 14
+FileCreator = CarMaker 14.1.2
+Update = 1
+DataPool.Shared =
+DataPool.Shared2 =
+Target.Arch = win64
